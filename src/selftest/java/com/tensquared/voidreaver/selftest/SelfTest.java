@@ -510,7 +510,7 @@ public final class SelfTest {
 
     private void nightmareFight() {
         hard = true;
-        attempt(9);
+        for (int i = 11; i <= 13; i++) { attempt(i); clean(); }
         hard = false;
     }
 
@@ -581,7 +581,7 @@ public final class SelfTest {
         check(v.p.getHealth() == 20, "the victim gets 1.5 seconds of warning");
         ticks(14);
         float took = 20 - v.p.getHealth();
-        check(took > 1 && took < 8, "Final Verdict hurts a netherite player but never one-shots (" + took / 2 + " hearts)");
+        check(Math.abs(took - 8) < 0.1, "Final Verdict takes 4 hearts from a netherite player (" + took / 2 + " hearts)");
         check(a.p.getCooldowns().isOnCooldown(s), "45 s cooldown");
         // interrupted by a hit
         s.set(ModContent.SOULS.get(), 5);

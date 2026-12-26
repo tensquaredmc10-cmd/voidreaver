@@ -97,11 +97,11 @@ public final class DeicideEvents {
             return;
         }
         level.playSound(null, t.blockPosition(), ModContent.EXECUTE.get(), SoundSource.PLAYERS, 2f, 1f);
-        float amount = player ? (t.getHealth() <= t.getMaxHealth() * 0.3f ? 20 : 14) : 100;
+        float amount = player ? (t.getHealth() <= t.getMaxHealth() * 0.3f ? 12 : 8) : 100;
         t.invulnerableTime = 0;
         judging = true;
         try {
-            t.hurtServer(level, level.damageSources().playerAttack(p), amount);
+            t.hurtServer(level, player ? new net.minecraft.world.damagesource.DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(ModContent.VERDICT), p) : level.damageSources().playerAttack(p), amount);
         } finally {
             judging = false;
         }

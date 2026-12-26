@@ -95,6 +95,8 @@ public final class ModContent {
     /** Your own hit, thrown back by the parry stance. */ public static final ResourceKey<DamageType> REFLECTED = damage("reflected");
     /** Standing in a shadow zone. */ public static final ResourceKey<DamageType> SHADOW = damage("shadow");
 
+    /** Deicide's Final Verdict on a player: the same hearts whatever they wear. */ public static final ResourceKey<DamageType> VERDICT = damage("verdict");
+
     private static ResourceKey<DamageType> damage(String n) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, VoidReaver.id(n));
     }

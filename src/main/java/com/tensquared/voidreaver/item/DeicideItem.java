@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  *   <li>Souls: a fully charged hit earns one (5 at most), being hit by anyone costs one.</li>
  *   <li>Right click: Shadow Step, about 6 blocks, 7 s cooldown.</li>
  *   <li>Sneak + right click with 5 souls: Final Verdict. Marks who you look at (16 blocks) for 1.5 s, then you appear behind
- *       them and strike. Mobs take 100. Players take 14 before armor, 20 below 30% health, and can stop it: hit you,
+ *       them and strike. Mobs take 100. Players lose 4 hearts through any armor, 6 below 30% health, and can stop it: hit you,
  *       get 20 blocks away, or face you with a shield. Totems work. 45 s cooldown.</li>
  *   <li>Refusal: once every 10 minutes, a killing blow that did not come from a player leaves you at 4 hearts.</li>
  * </ul>

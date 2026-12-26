@@ -560,7 +560,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
                 return;
             }
         }
-        if (nightmare() && chainLeft == 0 && target != null && !followed && m.group == Move.Group.NORMAL && m != Move.PARRY_STANCE && random.nextFloat() < 0.25f + 0.08f * phase()) {
+        if (nightmare() && chainLeft == 0 && target != null && !followed && m.group == Move.Group.NORMAL && m != Move.PARRY_STANCE && random.nextFloat() < 0.18f + 0.06f * phase()) {
             Move next = choose(target, flat(target));                                              // no opening after all: straight into another move
             if (next != null && next != m && next != Move.VANISH_STRIKE && !next.lethal()) {
                 followed = true;
@@ -574,7 +574,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         entityData.set(WINDOW, m.recover);
         clock = 0;
         strikeEnd = phase() == 4 ? Math.max(12, m.recover * (endedChain ? 0.65 : 0.8)) : m.recover;
-        if (nightmare()) strikeEnd = Math.max(12, m.recover * 0.65);                                // just enough for one clean hit, two if you are sharp
+        if (nightmare()) strikeEnd = Math.max(13, m.recover * 0.75);                                // just enough for one clean hit, two if you are sharp
         chainLeft = 0;
     }
 
@@ -917,7 +917,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
         if (source.is(DamageTypeTags.IS_EXPLOSION) || !(source.getEntity() instanceof Player)) amount *= 0.2f;
         else if (source.is(DamageTypeTags.IS_PROJECTILE)) amount *= 0.5f;
-        if (nightmare() && !open() && move() != Move.MARKED_EXECUTION) amount *= 0.6f;                 // his guard is up: only openings do full damage
+        if (nightmare() && !open() && move() != Move.MARKED_EXECUTION) amount *= 0.8f;                 // his guard is up: only openings do full damage
         amount = (float) (Math.min(amount, VRConfig.DAMAGE_CAP.get() * (nightmare() ? 0.75 : 1)) / healthScale());
         if (phase() < 4) amount = Math.min(amount, Math.max(0, getHealth() - (float) (getMaxHealth() * PHASE_ENDS[phase() - 1])));
         return amount;

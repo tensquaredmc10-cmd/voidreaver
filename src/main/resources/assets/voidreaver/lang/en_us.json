@@ -127,5 +127,8 @@
   "voidreaver.configuration.alwaysNightmare": "Always Nightmare",
   "voidreaver.configuration.alwaysNightmare.tooltip": "Every summon is Nightmare",
   "voidreaver.configuration.deicideVerdictOnPlayers": "Final Verdict on players",
-  "voidreaver.configuration.deicideVerdictOnPlayers.tooltip": "May Deicide's Final Verdict target players"
+  "voidreaver.configuration.deicideVerdictOnPlayers.tooltip": "May Deicide's Final Verdict target players",
+  "death.attack.voidreaver.verdict": "%1$s was judged by %2$s",
+  "death.attack.voidreaver.verdict.player": "%1$s was judged by %2$s",
+  "death.attack.voidreaver.verdict.item": "%1$s was judged by %2$s"
 }
