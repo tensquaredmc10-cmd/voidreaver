@@ -130,7 +130,7 @@ def export(m, gold):
         if c["m"] in GLOW: e["light_emission"] = GLOW[c["m"]]
         els.append(e)
         assert all(-16 <= q <= 32 for q in e["from"] + e["to"]), (m.name, e["from"], e["to"])
-    third = {"rotation": [0, 0, 0], "translation": [0, 8.5, 1], "scale": [.92, .92, .92]}; first = {"rotation": [-34, 66, 26], "translation": [2.2, 3.4, -1.2], "scale": [.50, .50, .50]}
+    third = {"rotation": [0, 0, 0], "translation": [0, 8.5, 1], "scale": [.92, .92, .92]}; first = {"rotation": [-34, 66, 26], "translation": [2.6, 2.6, -1.2], "scale": [.43, .43, .43]}
     json.dump({"textures": {"0": f"voidreaver:item/{m.name}_3d", "particle": f"voidreaver:item/{m.name}_3d"}, "elements": els,
                "display": {"thirdperson_righthand": third, "thirdperson_lefthand": third, "firstperson_righthand": first, "firstperson_lefthand": first}},
               open(f"{ASSETS}/models/item/{m.name}_in_hand.json", "w"), separators=(",", ":"))
