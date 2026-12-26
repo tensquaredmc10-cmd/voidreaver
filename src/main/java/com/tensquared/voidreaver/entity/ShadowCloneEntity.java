@@ -97,7 +97,7 @@ public class ShadowCloneEntity extends Monster implements GeoEntity {
 
     private void fade(ServerLevel level) {
         level.sendParticles(ModContent.VOID_EMBER.get(), getX(), getY() + 2, getZ(), 40, 0.4, 1, 0.4, 0.06);
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1.6, getZ(), 14, 0.3, 0.9, 0.3, 0.02);
+        level.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.6, getZ(), 14, 0.3, 0.9, 0.3, 0.02);
         discard();
     }
 

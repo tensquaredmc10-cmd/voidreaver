@@ -111,7 +111,7 @@ def blade_item():
          "elements": [el([7.4, -6, 7.4], [8.6, 4, 8.6], H), el([7, -7.6, 7], [9, -6, 9], G), el([7, 4, 4.2], [9, 5.6, 12], G), el([7.5, 5.6, 5], [8.5, 30, 10.6], S), el([7.7, 5.6, 4.2], [8.3, 30.6, 5], E),
                       el([7.2, 7, 10.2], [8.8, 27, 11.4], G), el([7.5, 30, 7], [8.5, 31.6, 10.6], S), el([7.7, 30.6, 4.2], [8.3, 31.8, 7], E)],
          "display": {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 7.5, 1], "scale": [.95, .95, .95]}, "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 7.5, 1], "scale": [.95, .95, .95]},
-                     "firstperson_righthand": {"rotation": [-28, 6, 14], "translation": [2.2, 1.4, -1], "scale": [.40, .40, .40]}, "firstperson_lefthand": {"rotation": [-28, 6, 14], "translation": [2.2, 1.4, -1], "scale": [.40, .40, .40]}}})
+                     "firstperson_righthand": {"rotation": [-40, 62, 28], "translation": [2, 1.8, -1], "scale": [.40, .40, .40]}, "firstperson_lefthand": {"rotation": [-40, 62, 28], "translation": [2, 1.8, -1], "scale": [.40, .40, .40]}}})
     dump("models/item/executioners_blade.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "voidreaver:item/executioners_blade"}})
     flatm = {"type": "minecraft:model", "model": "voidreaver:item/executioners_blade"}
     dump("items/executioners_blade.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": ["gui", "ground", "fixed", "on_shelf"], "model": flatm}],

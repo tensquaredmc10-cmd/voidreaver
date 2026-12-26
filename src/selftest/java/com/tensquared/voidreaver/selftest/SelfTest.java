@@ -509,6 +509,9 @@ public final class SelfTest {
         log(String.format("  %d min %d s, boss at %.0f health in phase %d, bot was hit %d times %s", t / 1200, t / 20 % 60, boss.getHealth(), boss.phase(), hits, hurtBy));
         log("  moves used: " + used);
         log("  damage to bots that was not from the boss: " + other);
+        int holes = 0;
+        for (int x = -28; x <= 28; x++) for (int z = -28; z <= 28; z++) if (level.getBlockState(BlockPos.containing(mid.add(x, -1, z))).isAir()) holes++;
+        check(holes == 0, "the arena floor is intact after the fight (" + holes + " holes)");
         check(worstRow < 3, "never the same attack three times in a row (longest " + worstRow + ")");
         check(!boss.isAlive(), "a player who reads the cues can beat it");
         check(used.size() >= 6, "varied moves (" + used.size() + ")");

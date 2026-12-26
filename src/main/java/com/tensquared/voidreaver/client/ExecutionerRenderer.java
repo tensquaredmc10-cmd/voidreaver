@@ -21,6 +21,12 @@ public class ExecutionerRenderer<R extends LivingEntityRenderState & GeoRenderSt
         this.shadowRadius = 0.9f;
     }
 
+    /** Never darker than torchlight: you must be able to read him at night. */
+    @Override
+    protected int getBlockLightLevel(ExecutionerEntity e, net.minecraft.core.BlockPos pos) {
+        return Math.max(10, super.getBlockLightLevel(e, pos));
+    }
+
     @Override
     public void addRenderData(ExecutionerEntity boss, Void related, R state, float partialTick) {
         state.addGeckolibData(CRACKS, boss.crackStage());

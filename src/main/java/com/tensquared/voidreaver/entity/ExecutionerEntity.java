@@ -642,6 +642,10 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     }
 
     private void endLeap() {
+        if (noPhysics && level() instanceof ServerLevel sl) {                                       // land on the ground, never a hair inside it
+            Vec3 g = ground(sl, position());
+            if (g.y > getY() - 0.5 && g.y < getY() + 1.5) setPos(getX(), g.y, getZ());
+        }
         noPhysics = false;
         setNoGravity(false);
         fallDistance = 0;
@@ -733,7 +737,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
                 level.playSound(null, BlockPos.containing(z.center), ModContent.ZONE_BURST.get(), SoundSource.HOSTILE, 1.3f, 1f);
             }
             double r = z.radius + z.growth * (t - 30);                                              // the safe ground shrinks while it burns
-            if (t % 3 == 0) level.sendParticles(ParticleTypes.LARGE_SMOKE, z.center.x, z.center.y + 0.2, z.center.z, 2, r * 0.5, 0.1, r * 0.5, 0.01);
+            if (t % 3 == 0) level.sendParticles(ParticleTypes.SMOKE, z.center.x, z.center.y + 0.2, z.center.z, 2, r * 0.5, 0.1, r * 0.5, 0.01);
             if (t % 10 == 0) for (ServerPlayer p : fight.active(level))
                 if (Math.hypot(p.getX() - z.center.x, p.getZ() - z.center.z) < r - 0.1 && Math.abs(p.getY() - z.center.y) < 2.5)
                     strikePlayer(level, p, ModContent.SHADOW, 0.75, 0, this);
@@ -989,8 +993,9 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         for (BlockPos p : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY + 0.01, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
             BlockState b = level.getBlockState(p);
             if (b.isAir() || b.getDestroySpeed(level, p) < 0) continue;
+            boolean floor = p.getY() < Mth.floor(home.y + 0.5);                                    // it never digs: out of a pit it steps through the shadows
             boolean sticky = b.is(Blocks.COBWEB) || b.is(Blocks.POWDER_SNOW) || b.is(Blocks.SWEET_BERRY_BUSH);
-            boolean solid = !b.getCollisionShape(level, p).isEmpty() && (all || b.getCollisionShape(level, p).bounds().move(p).intersects(getBoundingBox().deflate(0.01)));
+            boolean solid = !floor && !b.getCollisionShape(level, p).isEmpty() && (all || b.getCollisionShape(level, p).bounds().move(p).intersects(getBoundingBox().deflate(0.01)));
             if (sticky || solid) any |= level.destroyBlock(p.immutable(), true, this);
         }
         if (any) say(level, ModContent.SWING_HEAVY.get(), 1.5f, 0.8f);
@@ -1064,7 +1069,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         level.broadcastEntityEvent(this, size > 1 ? SHAKE_HEAVY : SHAKE_LIGHT);
         Vec3 at = position().add(forward().scale(1.8));
         burst(level, at, (int) (60 * size), 0.25);
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 0.2, at.z, (int) (24 * size), 1.2, 0.1, 1.2, 0.04);
+        level.sendParticles(ParticleTypes.SMOKE, at.x, at.y + 0.2, at.z, (int) (30 * size), 1.2, 0.1, 1.2, 0.04);
     }
 
     private void trail(ServerLevel level, Strike s) {

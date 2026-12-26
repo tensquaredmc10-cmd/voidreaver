@@ -36,6 +36,8 @@ final class ClientShow {
             VoidReaver.LOG.info("[selftest] clients online: {}", players.size());
             s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set 13000");
             s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "weather clear");
+            for (String g : new String[]{"spawn_mobs", "spawn_monsters"}) s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "gamerule " + g + " false");
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "kill @e[type=!player]");
             Vec3 mid = Vec3.atBottomCenterOf(new BlockPos(8, -60, 8));
             for (int i = 0; i < players.size(); i++) {
                 ServerPlayer p = players.get(i);

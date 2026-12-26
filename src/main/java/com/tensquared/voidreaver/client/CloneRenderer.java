@@ -24,4 +24,10 @@ public class CloneRenderer<R extends LivingEntityRenderState & GeoRenderState> e
         withRenderLayer(new AutoGlowingGeoLayer<>(this));
         this.shadowRadius = 0.9f;
     }
+
+    /** Never darker than torchlight: you must be able to read him at night. */
+    @Override
+    protected int getBlockLightLevel(ShadowCloneEntity e, net.minecraft.core.BlockPos pos) {
+        return Math.max(10, super.getBlockLightLevel(e, pos));
+    }
 }
