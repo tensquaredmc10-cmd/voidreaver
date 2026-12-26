@@ -32,7 +32,22 @@ public final class FightEvents {
     public static void afterDamage(LivingDamageEvent.Post e) {
         if (e.getNewDamage() <= 0 || !(e.getEntity().level() instanceof ServerLevel level)) return;
         if (e.getEntity() instanceof ExecutionerEntity boss) boss.afterDamage(level, e.getNewDamage());
-        else if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof ExecutionerEntity boss) boss.fight().markHit(p);
+        else if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof ExecutionerEntity boss) {
+            boss.fight().markHit(p);
+            if (boss.nightmare()) WOUNDED.put(p.getUUID(), level.getGameTime() + 100);
+        }
+    }
+
+    private static final java.util.Map<java.util.UUID, Long> WOUNDED = new java.util.HashMap<>();
+
+    /** Nightmare: for five seconds after he cuts you, healing works at half strength. */
+    @SubscribeEvent
+    public static void heal(LivingHealEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Long until = WOUNDED.get(p.getUUID());
+        if (until == null) return;
+        if (p.level().getGameTime() > until || until - p.level().getGameTime() > 200) WOUNDED.remove(p.getUUID());
+        else e.setAmount(e.getAmount() * 0.5f);
     }
 
     /** Backstab bonus of the Executioner's Blade: +25% from behind, at most +3. */
@@ -68,7 +83,12 @@ public final class FightEvents {
                     if (b == null) return 0;
                     s.sendSuccess(() -> Component.translatable("commands.voidreaver.spawn"), true);
                     return 1;
-                }))
+                }).then(Commands.literal("nightmare").executes(c -> {
+                    CommandSourceStack s = c.getSource();
+                    if (ExecutionerEntity.summon(s.getLevel(), s.getPosition(), s.getPlayer(), true) == null) return 0;
+                    s.sendSuccess(() -> Component.translatable("commands.voidreaver.spawn"), true);
+                    return 1;
+                })))
                 .then(Commands.literal("phase").then(Commands.argument("phase", IntegerArgumentType.integer(1, 4)).executes(c -> {
                     int p = IntegerArgumentType.getInteger(c, "phase");
                     return withBoss(c.getSource(), b -> b.forcePhase(c.getSource().getLevel(), p), Component.translatable("commands.voidreaver.phase", p));

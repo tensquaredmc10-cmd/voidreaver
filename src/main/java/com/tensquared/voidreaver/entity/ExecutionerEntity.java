@@ -73,6 +73,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Float> PACE = SynchedEntityData.defineId(ExecutionerEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> WINDOW = SynchedEntityData.defineId(ExecutionerEntity.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> NIGHTMARE = SynchedEntityData.defineId(ExecutionerEntity.class, EntityDataSerializers.BOOLEAN);
+
     public static final byte SHAKE_LIGHT = 101, SHAKE_HEAVY = 102, SHAKE_QUAKE = 103;
 
     // ---- animations
@@ -99,6 +101,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private int switchTimer, stuck, strafeTicks, strafeSide = 1, hiddenFor;
     private float interrupt;
     private boolean lastBreathUsed, surfacing;
+    private int delay;
+    private boolean followed;
     private final List<Integer> maceHits = new ArrayList<>(), shots = new ArrayList<>(), totems = new ArrayList<>();
     private final Map<UUID, int[]> habits = new HashMap<>();      // per player: 0 healing, 1 running, 2 shielding, 3 pillaring
     private final Map<UUID, Vec3> seenAt = new HashMap<>(), seenSpeed = new HashMap<>();
@@ -120,8 +124,13 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     /** Creates the boss at a spot and starts the fight. */
     public static @Nullable ExecutionerEntity summon(ServerLevel level, Vec3 at, @Nullable Player by) {
+        return summon(level, at, by, VRConfig.ALWAYS_NIGHTMARE.get());
+    }
+
+    public static @Nullable ExecutionerEntity summon(ServerLevel level, Vec3 at, @Nullable Player by, boolean nightmare) {
         ExecutionerEntity b = ModContent.EXECUTIONER.get().create(level, EntitySpawnReason.TRIGGERED);
         if (b == null) return null;
+        b.entityData.set(NIGHTMARE, nightmare);
         b.home = at;
         b.setPos(at);
         if (by != null) b.yaw = Facing.yawTo(by.getX() - at.x, by.getZ() - at.z);
@@ -143,11 +152,13 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         b.define(GAIT, 0);
         b.define(PACE, 1f);
         b.define(WINDOW, 0);
+        b.define(NIGHTMARE, false);
     }
 
     public State state() { return STATES[Mth.clamp(entityData.get(STATE), 0, STATES.length - 1)]; }
     public @Nullable Move move() { return Move.byId(entityData.get(MOVE)); }
     public int phase() { return entityData.get(PHASE); }
+    public boolean nightmare() { return entityData.get(NIGHTMARE); }
     public boolean fighting() { return isAlive() && state() != State.DORMANT; }
     /** True while it is open to be punished (drives the glint on the boss bar). */
     public boolean open() { State s = state(); return s == State.RECOVER || s == State.STAGGER; }
@@ -234,7 +245,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         prune(shots, 60);
         prune(totems, 300);
         cooldowns.replaceAll((m, v) -> Math.max(0, v - 1));
-        entityData.set(PACE, pace(move()));
+        entityData.set(PACE, delaying() ? 0.02f : pace(move()));
         ServerPlayer target = target(level);
         trackPlayers(level);
         if (target != null) readHabits(level);
@@ -342,6 +353,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     private int gapLength() {
         int base = switch (phase()) { case 1 -> 14; case 2 -> 11; case 3 -> 7; default -> 4; };
+        if (nightmare()) return Math.max(2, base / 3) + random.nextInt(4);
         return base + random.nextInt(base);
     }
 
@@ -357,7 +369,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (target == null) { hold(); entityData.set(GAIT, 0); return; }
         turnTo(target, 14);
         double dist = flat(target);
-        double speed = (phase() >= 3 ? 0.27 : 0.23) * pace(null);
+        double speed = (nightmare() ? 0.30 : phase() >= 3 ? 0.27 : 0.23) * pace(null);
         Vec3 to = dir(target);
         Vec3 go;
         if (dist > 9) { go = to.scale(speed * 1.45); entityData.set(GAIT, 2); }
@@ -388,7 +400,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         double total = 0;
         double[] w = new double[Move.ALL.length];
         for (Move m : Move.ALL) {
-            if (m.group == Move.Group.PUNISHER || m.phase > phase() || cooldowns.getOrDefault(m, 0) > 0) continue;
+            if (m.group == Move.Group.PUNISHER || m.phase > phase() + (nightmare() ? 1 : 0) || cooldowns.getOrDefault(m, 0) > 0) continue;
             if (dist < m.minRange || dist > m.maxRange) continue;
             if (m == lastMove && m == moveBefore) continue;
             if (chainLeft > 0 && (m == lastMove || m.lethal() || m == Move.PARRY_STANCE || m == Move.SHADOW_ZONES)) continue;
@@ -435,8 +447,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private @Nullable Move punish(ServerPlayer p, double dist) {
         int[] h = habits.getOrDefault(p.getUUID(), new int[4]);
         if (h[3] > 20 && ready(Move.PILLAR_CLEAVE)) return Move.PILLAR_CLEAVE;
-        if (h[0] > 5 && dist > 2.5 && ready(Move.SNAP_THROW)) return Move.SNAP_THROW;
-        if (h[2] > 70 && dist < 5 && ready(Move.GUARD_BREAKER)) { h[2] = 0; return Move.GUARD_BREAKER; }
+        if (h[0] > (nightmare() ? 2 : 5) && dist > 2.5 && ready(Move.SNAP_THROW)) return Move.SNAP_THROW;
+        if (h[2] > (nightmare() ? 30 : 70) && dist < 5 && ready(Move.GUARD_BREAKER)) { h[2] = 0; return Move.GUARD_BREAKER; }
         if (h[1] > 24 && dist > 6 && dist < 17 && ready(Move.CHAIN_PULL)) { h[1] = 0; return Move.CHAIN_PULL; }
         return null;
     }
@@ -447,7 +459,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     /** Three smashes in ten seconds, and the next one is on its way down: meet it in the air. */
     private boolean uppercutReady(ServerLevel level) {
-        if (maceHits.size() < 3 || !ready(Move.RISING_UPPERCUT)) return false;
+        if (maceHits.size() < (nightmare() ? 1 : 3) || !ready(Move.RISING_UPPERCUT)) return false;
         for (ServerPlayer p : fight.active(level)) {
             double fall = -seenSpeed.getOrDefault(p.getUUID(), Vec3.ZERO).y, h = p.getY() - (getY() + getBbHeight());
             if (p.getMainHandItem().is(Items.MACE) && !p.onGround() && fall > 0.25 && h > 1 && flat(p) < 4.5 && h / fall < Move.RISING_UPPERCUT.activeTicks() + 3) {
@@ -478,6 +490,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         strike = 0;
         interrupt = 0;
         strikeEnd = m.strikes.getFirst().windup();
+        rollDelay(m);
         lineFrom = leapFrom = position();
         ServerPlayer t = target(level);
         spot = t == null ? position() : t.position();
@@ -496,6 +509,12 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (m == null) { idle(5); return; }
         Strike s = m.strikes.get(strike);
         float pace = pace(m);
+        if (delaying()) {                                                                       // Nightmare: he waits, and keeps watching you
+            delay--;
+            hold();
+            if (target != null) turnTo(target, 9);
+            return;
+        }
         clock += pace;
         int left = Math.max(0, Mth.ceil(strikeEnd - clock));
         if (target != null) turnTo(target, Facing.turnRate(s, strike, left) * pace);
@@ -529,6 +548,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (state() != State.MOVE || move() != m) return;                                          // grabbed someone, died, changed phase
         if (++strike < m.strikes.size()) {
             strikeEnd += m.strikes.get(strike).windup();
+            rollDelay(m);
             lineFrom = position();
             return;
         }
@@ -540,12 +560,33 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
                 return;
             }
         }
+        if (nightmare() && chainLeft == 0 && target != null && !followed && m.group == Move.Group.NORMAL && m != Move.PARRY_STANCE && random.nextFloat() < 0.25f + 0.08f * phase()) {
+            Move next = choose(target, flat(target));                                              // no opening after all: straight into another move
+            if (next != null && next != m && next != Move.VANISH_STRIKE && !next.lethal()) {
+                followed = true;
+                startMove(level, next);
+                return;
+            }
+        }
+        followed = false;
         boolean endedChain = lastMove == m && chainLeft == 0 && phase() == 4 && m.group == Move.Group.NORMAL;
         setState(State.RECOVER);
         entityData.set(WINDOW, m.recover);
         clock = 0;
         strikeEnd = phase() == 4 ? Math.max(12, m.recover * (endedChain ? 0.65 : 0.8)) : m.recover;
+        if (nightmare()) strikeEnd = Math.max(12, m.recover * 0.65);                                // just enough for one clean hit, two if you are sharp
         chainLeft = 0;
+    }
+
+    /** Nightmare: some blows come late. The whole windup still plays after the pause, so watch the blade and not the beat. */
+    private void rollDelay(Move m) {
+        Strike s = m.strikes.get(strike);
+        boolean cut = s.shape() == Strike.Shape.ARC || s.shape() == Strike.Shape.LINE;
+        delay = nightmare() && cut && !m.lethal() && random.nextFloat() < 0.4f ? 4 + random.nextInt(8) : 0;
+    }
+
+    private boolean delaying() {
+        return state() == State.MOVE && delay > 0 && strikeEnd - clock <= 12;
     }
 
     /** The blow lands on this tick. */
@@ -563,6 +604,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
             case SNAP_THROW -> {
                 say(level, ModContent.SWING.get(), 2f, 1.3f);
                 ReturningBladeEntity.spawn(level, this, forward(), 1.5, 3, false);
+                if (nightmare()) for (int a = -24; a <= 24; a += 48) ReturningBladeEntity.spawn(level, this, forward().yRot((float) Math.toRadians(a)), 1.5, 3, false);
                 return;
             }
             case SHADOW_CLONES -> {
@@ -780,13 +822,13 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         int p = phase();
         if (stateTicks % 2 == 0) level.sendParticles(ModContent.VOID_EMBER.get(), getX(), getY() + 2, getZ(), 5, 0.6, 1.2, 0.6, 0.08);
         if (p == 4 && stateTicks < PHASE_BLAST[4] && !lastBreathUsed) {                             // it refuses to die: back up to 25%
-            float from = getMaxHealth() * 0.10f, to = getMaxHealth() * 0.25f;
+            float from = getMaxHealth() * 0.10f, to = getMaxHealth() * lastBreath();
             setHealth(Mth.lerp(stateTicks / (float) PHASE_BLAST[4], from, to));
         }
         if (stateTicks == PHASE_BLAST[p]) {
             if (p == 4 && !lastBreathUsed) {
                 lastBreathUsed = true;
-                setHealth(getMaxHealth() * 0.25f);
+                setHealth(getMaxHealth() * lastBreath());
             }
             if (p != 4) say(level, ModContent.ROAR.get(), 4f, p == 3 ? 0.85f : 1f);
             burst(level, position().add(0, 2, 0), 140, 0.45);
@@ -795,6 +837,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         }
         if (stateTicks >= PHASE_TICKS[p]) idle(6);
     }
+
+    private float lastBreath() { return nightmare() ? 0.40f : 0.25f; }
 
     /** /executioner phase: jumps straight into a phase, at the health it starts with. */
     public void forcePhase(ServerLevel level, int p) {
@@ -873,7 +917,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
         if (source.is(DamageTypeTags.IS_EXPLOSION) || !(source.getEntity() instanceof Player)) amount *= 0.2f;
         else if (source.is(DamageTypeTags.IS_PROJECTILE)) amount *= 0.5f;
-        amount = (float) (Math.min(amount, VRConfig.DAMAGE_CAP.get()) / healthScale());
+        if (nightmare() && !open() && move() != Move.MARKED_EXECUTION) amount *= 0.6f;                 // his guard is up: only openings do full damage
+        amount = (float) (Math.min(amount, VRConfig.DAMAGE_CAP.get() * (nightmare() ? 0.75 : 1)) / healthScale());
         if (phase() < 4) amount = Math.min(amount, Math.max(0, getHealth() - (float) (getMaxHealth() * PHASE_ENDS[phase() - 1])));
         return amount;
     }
@@ -912,6 +957,11 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     public void onTotemUsed(ServerLevel level) {
         totems.add(tickCount);
+        if (nightmare() && !isDeadOrDying()) {
+            float top = phase() == 1 ? 1 : (float) PHASE_ENDS[phase() - 2];                          // never back into an earlier phase
+            if (phase() < 4) setHealth(Math.min(getHealth() + getMaxHealth() * 0.05f, Math.max(getHealth(), getMaxHealth() * top)));
+            else setHealth(getHealth() + getMaxHealth() * 0.05f);
+        }
         say(level, ModContent.ROAR.get(), 2.5f, 1.3f);
         tell(level, "message.voidreaver.totem", ChatFormatting.RED);
     }
@@ -919,7 +969,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     // ================================================================== dealing damage
 
     public void strikePlayer(ServerLevel level, ServerPlayer p, ResourceKey<DamageType> type, double hearts, double push, Entity direct) {
-        float amount = (float) (Damage.raw(hearts) * VRConfig.DAMAGE.get());
+        float amount = (float) (Damage.raw(hearts * (nightmare() ? 1.4 : 1)) * VRConfig.DAMAGE.get());
         if (amount <= 0) return;
         boolean hurt = p.hurtServer(level, source(level, type, direct), amount);
         if (!hurt) return;
@@ -938,7 +988,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private void breakShield(ServerLevel level, ServerPlayer p) {
         ItemStack shield = p.getUseItem();
         BlocksAttacks b = shield.get(DataComponents.BLOCKS_ATTACKS);
-        if (b != null) b.disable(level, p, 5f, shield);
+        if (b != null) b.disable(level, p, nightmare() ? 8f : 5f, shield);
         p.stopUsingItem();
     }
 
@@ -951,7 +1001,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     /** Minecraft stops max health at 1024. Above that, damage is scaled down instead, so the real pool is as big as it should be. */
     private double pool() {
-        return VRConfig.HEALTH.get() * (1 + VRConfig.HEALTH_PER_PLAYER.get() * (fight.players() - 1));
+        return VRConfig.HEALTH.get() * (nightmare() ? 1.4 : 1) * (1 + VRConfig.HEALTH_PER_PLAYER.get() * (fight.players() - 1));
     }
 
     private double healthScale() {
@@ -1121,6 +1171,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         burst(level, position().add(0, 2, 0), 160, 0.5);
         level.broadcastEntityEvent(this, SHAKE_HEAVY);
         super.dropAllDeathLoot(level, killingBlow == null ? damageSources().generic() : killingBlow);
+        if (nightmare()) spawnAtLocation(level, new ItemStack(ModContent.DEICIDE.get()), 1f);
         remove(RemovalReason.KILLED);
     }
 
@@ -1158,6 +1209,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     @Override
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
+        out.putBoolean("Nightmare", nightmare());
         out.putDouble("HomeX", home.x);
         out.putDouble("HomeY", home.y);
         out.putDouble("HomeZ", home.z);
@@ -1167,6 +1219,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     @Override
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
+        entityData.set(NIGHTMARE, in.getBooleanOr("Nightmare", false));
         home = new Vec3(in.getDoubleOr("HomeX", getX()), in.getDoubleOr("HomeY", getY()), in.getDoubleOr("HomeZ", getZ()));
         setInvisible(false);
         setNoGravity(false);

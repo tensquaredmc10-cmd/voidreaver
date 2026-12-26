@@ -29,7 +29,7 @@ public class ExecutionerRenderer<R extends LivingEntityRenderState & GeoRenderSt
 
     @Override
     public void addRenderData(ExecutionerEntity boss, Void related, R state, float partialTick) {
-        state.addGeckolibData(CRACKS, boss.crackStage());
+        state.addGeckolibData(CRACKS, boss.crackStage() + (boss.nightmare() ? 5 : 0));
     }
 
     @Override
@@ -38,10 +38,10 @@ public class ExecutionerRenderer<R extends LivingEntityRenderState & GeoRenderSt
     }
 
     private static final class Model extends DefaultedEntityGeoModel<ExecutionerEntity> {
-        private static final Identifier[] TEXTURES = new Identifier[5];
+        private static final Identifier[] TEXTURES = new Identifier[10];
 
         static {
-            for (int i = 0; i < 5; i++) TEXTURES[i] = VoidReaver.id("textures/entity/last_executioner_" + i + ".png");
+            for (int i = 0; i < 10; i++) TEXTURES[i] = VoidReaver.id("textures/entity/" + (i < 5 ? "last_executioner_" : "nightmare_") + i % 5 + ".png");
         }
 
         Model() {
@@ -51,7 +51,7 @@ public class ExecutionerRenderer<R extends LivingEntityRenderState & GeoRenderSt
         @Override
         public Identifier getTextureResource(GeoRenderState state) {
             Integer c = state.getGeckolibData(CRACKS);
-            return TEXTURES[c == null ? 0 : Math.max(0, Math.min(4, c))];
+            return TEXTURES[c == null ? 0 : Math.max(0, Math.min(9, c))];
         }
     }
 }

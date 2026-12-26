@@ -131,9 +131,17 @@ def build():
     return m
 
 
-def painter(stage, clone=False):
+AMBER, GOLD, HOT = np.array([1., .45, .06]), np.array([1., .70, .16]), np.array([1., .90, .55])
+
+
+def gold(stage):
+    t = stage / (STAGES - 1)
+    return AMBER + (GOLD - AMBER) * t * 2 if t < .5 else GOLD + (HOT - GOLD) * (t - .5) * 2
+
+
+def painter(stage, clone=False, nightmare=False):
     """clone: the shadow clones wear the same body with no cracks at all. That is how you tell them apart."""
-    col = hue(stage)
+    col = gold(stage) if nightmare else hue(stage)
     heart = np.array([0, 44.4, -3.3])
 
     def paint(mat, P, N, u, v, w, h, c):

@@ -63,7 +63,7 @@ public final class SelfTest {
         for (var t : List.<Map.Entry<String, Runnable>>of(
                 Map.entry("summon", this::summon), Map.entry("attacks", this::attacks), Map.entry("specials", this::specials), Map.entry("damage rules", this::damageRules),
                 Map.entry("traps", this::traps), Map.entry("punishers", this::punishers), Map.entry("reset and relog", this::resetAndRelog), Map.entry("multiplayer", this::multiplayer),
-                Map.entry("save and load", this::saveLoad), Map.entry("phases, death, loot", this::phasesAndDeath), Map.entry("blade", this::blade), Map.entry("full fight", this::fullFight))) {
+                Map.entry("save and load", this::saveLoad), Map.entry("phases, death, loot", this::phasesAndDeath), Map.entry("blade", this::blade), Map.entry("nightmare", this::nightmare), Map.entry("deicide", this::deicide), Map.entry("full fight", this::fullFight), Map.entry("nightmare fight", this::nightmareFight))) {
             log("== " + t.getKey());
             try {
                 t.getValue().run();
@@ -508,11 +508,107 @@ public final class SelfTest {
         check(won, "a player who reads the cues can beat it");
     }
 
-    private boolean won;
+    private void nightmareFight() {
+        hard = true;
+        attempt(9);
+        hard = false;
+    }
+
+    private void nightmare() {
+        Bot b = bot("Nightmare", 0, 3);
+        boss = ExecutionerEntity.summon(level, mid, b.p, true);
+        ticks(75);
+        boss.calm();
+        check(Math.abs(boss.realMaxHealth() - 1400) < 1, "1400 real health (" + boss.realMaxHealth() + ")");
+        double was = boss.realHealth();
+        hurt(level.damageSources().playerAttack(b.p), 5000);
+        check(Math.abs(was - boss.realHealth() - 30) < 0.1, "damage cap 30 (" + (was - boss.realHealth()) + ")");
+        for (Move m : new Move[]{Move.THREE_CUT, Move.HEADSMAN_CHAIN, Move.FALSE_SWING, Move.DASH_SLASH, Move.GRAB, Move.FAST_CHAIN, Move.GUARD_BREAKER}) {
+            int hits = 0;
+            for (int rep = 0; rep < 6; rep++) {
+                face(b, m == Move.DASH_SLASH ? 7 : 3);
+                b.mind = Bot.Mind.COUNTER;
+                b.side = rep % 2 == 0 ? 1 : -1;
+                bossHits = 0;
+                boss.practice(level, m);
+                for (int k = 0; k < 200 && boss.state() == ExecutionerEntity.State.MOVE && boss.move() == m; k++) { ticks(1); b.p.setHealth(20); }
+                hits += bossHits;
+            }
+            check(hits == 0, m.animation + " with random delays is still dodgeable (6 tries, hit " + hits + "x)");
+        }
+        b.mind = Bot.Mind.IDLE;
+        float[] heart = {0};
+        for (int i = 0; i < 3 && heart[0] == 0; i++) {
+            face(b, 3);
+            boss.practice(level, Move.GUARD_BREAKER);
+            for (int k = 0; k < 40 && heart[0] == 0; k++) { ticks(1); heart[0] = 20 - b.p.getHealth(); }
+        }
+        check(Math.abs(heart[0] - 8.4) < 0.3, "hits 40% harder (" + heart[0] / 2 + " hearts)");
+        b.p.setHealth(10);
+        b.p.heal(4);
+        check(Math.abs(b.p.getHealth() - 12) < 0.01, "healing is halved after a hit");
+        boss.setHealth(1);
+        boss.forcePhase(level, 4);
+        ticks(100);
+        check(Math.abs(boss.getHealth() / boss.getMaxHealth() - 0.4) < 0.01, "Last Breath heals to 40%");
+        boss.calm();
+        b.heal();
+        for (int i = 0; i < 40 && boss.isAlive(); i++) { hurt(level.damageSources().playerAttack(b.p), 5000); boss.calm(); }
+        ticks(130);
+        var items = level.getEntitiesOfClass(ItemEntity.class, AABB.ofSize(mid, 80, 20, 80)).stream().map(i -> i.getItem().getItem()).toList();
+        check(items.contains(ModContent.DEICIDE.get()) || b.p.getInventory().contains(new ItemStack(ModContent.DEICIDE.get())), "drops Deicide " + items);
+    }
+
+    private void deicide() {
+        Bot a = bot("God", 0, 0), v = bot("Mortal", 0, 5);
+        ItemStack s = new ItemStack(ModContent.DEICIDE.get());
+        a.p.setItemSlot(EquipmentSlot.MAINHAND, s);
+        ticks(30);
+        log("  attack damage " + a.p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) + ", breaks: " + s.isDamageableItem());
+        var golem = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.TRIGGERED);
+        golem.setNoAi(true);
+        golem.setPos(mid.add(2, 0, 0));
+        level.addFreshEntity(golem);
+        for (int i = 0; i < 6; i++) { golem.setHealth(100); golem.invulnerableTime = 0; a.hit(golem); if (i == 0) check(Math.abs(100 - golem.getHealth() - 18) < 0.1, "double damage to mobs (" + (100 - golem.getHealth()) + ")"); ticks(15); }
+        check(com.tensquared.voidreaver.item.DeicideItem.souls(s) == 5, "charged hits fill 5 souls (" + com.tensquared.voidreaver.item.DeicideItem.souls(s) + ")");
+        golem.discard();
+        // Final Verdict on a player in full Protection IV netherite
+        a.p.setYRot(0); a.p.yHeadRot = 0; a.p.setXRot(0);
+        a.p.setShiftKeyDown(true);
+        v.heal();
+        s.use(level, a.p, InteractionHand.MAIN_HAND);
+        ticks(20);
+        check(v.p.getHealth() == 20, "the victim gets 1.5 seconds of warning");
+        ticks(14);
+        float took = 20 - v.p.getHealth();
+        check(took > 1 && took < 8, "Final Verdict hurts a netherite player but never one-shots (" + took / 2 + " hearts)");
+        check(a.p.getCooldowns().isOnCooldown(s), "45 s cooldown");
+        // interrupted by a hit
+        s.set(ModContent.SOULS.get(), 5);
+        a.place(mid); a.p.setYRot(0); a.p.yHeadRot = 0; a.p.setXRot(0);
+        v.place(mid.add(0, 0, 5)); v.heal(); a.heal();
+        ticks(5);
+        com.tensquared.voidreaver.item.DeicideEvents.mark(a.p, v.p, s);
+        ticks(8);
+        a.p.hurtServer(level, level.damageSources().playerAttack(v.p), 5);
+        ticks(30);
+        check(v.p.getHealth() == 20, "hitting the wielder breaks the verdict");
+        a.p.setShiftKeyDown(false);
+        // refusal: the world cannot kill you, a player can
+        a.p.invulnerableTime = 0;
+        a.p.setHealth(1);
+        a.p.hurtServer(level, level.damageSources().fall(), 200);
+        check(a.p.isAlive() && a.p.getHealth() == 8, "refuses one death");
+        a.p.invulnerableTime = 0;
+        a.p.hurtServer(level, level.damageSources().playerAttack(v.p), 500);
+        check(!a.p.isAlive(), "a player can still kill you");
+    }
+
+    private boolean won, hard;
 
     private void attempt(int n) {
         Bot b = bot("Champion" + n, 0, 6);
-        boss = ExecutionerEntity.summon(level, mid, b.p);
+        boss = ExecutionerEntity.summon(level, mid, b.p, hard);
         b.mind = Bot.Mind.FIGHT;
         Map<Move, Integer> used = new EnumMap<>(Move.class);
         Map<String, Integer> hurtBy = new TreeMap<>();
@@ -528,7 +624,7 @@ public final class SelfTest {
             b.p.setHealth(20);
             if (t % 40 == 0) b.side = -b.side;
         }
-        log(String.format("  %d min %d s, boss at %.0f health in phase %d, bot was hit %d times %s", t / 1200, t / 20 % 60, boss.getHealth(), boss.phase(), hits, hurtBy));
+        log(String.format("  %d min %d s, boss at %.0f health in phase %d, bot was hit %d times %s", t / 1200, t / 20 % 60, boss.realHealth(), boss.phase(), hits, hurtBy));
         log("  moves used: " + used);
         log("  damage to bots that was not from the boss: " + other);
         int holes = 0;

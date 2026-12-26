@@ -28,9 +28,16 @@ public class DeathWarrantItem extends Item {
             if (player != null) player.displayClientMessage(Component.translatable(problem).withStyle(ChatFormatting.RED), true);
             return InteractionResult.FAIL;
         }
-        ExecutionerEntity.summon(level, Vec3.atBottomCenterOf(at), player);
+        boolean nightmare = com.tensquared.voidreaver.VRConfig.ALWAYS_NIGHTMARE.get() || player != null && player.isShiftKeyDown();
+        ExecutionerEntity.summon(level, Vec3.atBottomCenterOf(at), player, nightmare);
         if (player == null || !player.hasInfiniteMaterials()) ctx.getItemInHand().shrink(1);
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> out, net.minecraft.world.item.TooltipFlag flag) {
+        out.accept(Component.translatable("item.voidreaver.death_warrant.use").withStyle(ChatFormatting.GRAY));
+        out.accept(Component.translatable("item.voidreaver.death_warrant.nightmare").withStyle(ChatFormatting.GOLD));
     }
 
     /** Null when the boss may be summoned here, otherwise the translation key of what is wrong. */

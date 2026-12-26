@@ -6,11 +6,11 @@ Every push is compiled and tested by GitHub Actions: a bot plays all attacks and
 
 ## Install
 1. Install NeoForge 21.11.48 (or newer 21.11.x) for Minecraft 1.21.11, with Java 21.
-2. Put `voidreaver-neoforge-1.21.11-1.0.0.jar` and `geckolib-neoforge-1.21.11-5.4.7.jar` (5.4.5 or newer 5.4.x) in `mods`. On a server, do the same there.
+2. Put `voidreaver-neoforge-1.21.11-1.1.0.jar` and `geckolib-neoforge-1.21.11-5.4.7.jar` (5.4.5 or newer 5.4.x) in `mods`. On a server, do the same there.
 
 ## Use
-- Craft a **Death Warrant**: 7 Echo Shards, 1 Nether Star, 1 Heavy Core (`EEE / ENE / EHE`). Use it on open ground.
-- Commands (operators): `/executioner spawn`, `/executioner phase <1-4>`, `/executioner reset`.
+- Craft a **Death Warrant**: 7 Echo Shards, 1 Nether Star, 1 Heavy Core (`EEE / ENE / EHE`). Use it on open ground. **Sneak + use** for Nightmare, which also drops **Deicide**.
+- Commands (operators): `/executioner spawn [nightmare]`, `/executioner phase <1-4>`, `/executioner reset`.
 - Settings: `config/voidreaver-common.toml` (health, damage, speed, damage cap, arena size, block breaking) and `config/voidreaver-client.toml` (screen shake, music volume), or Mods > VoidReaver > Config.
 
 ## Source

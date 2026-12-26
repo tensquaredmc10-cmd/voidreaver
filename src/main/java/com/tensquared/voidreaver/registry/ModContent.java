@@ -56,11 +56,19 @@ public final class ModContent {
     public static final DeferredItem<ExecutionersBladeItem> EXECUTIONERS_BLADE = ITEMS.registerItem("executioners_blade", ExecutionersBladeItem::new,
             () -> new Item.Properties().sword(ToolMaterial.NETHERITE, 3f, -2.4f).rarity(Rarity.EPIC).fireResistant());
 
+    /** Dropped only by the Nightmare fight. See {@link DeicideItem}. */
+    public static final DeferredItem<DeicideItem> DEICIDE = ITEMS.registerItem("deicide", DeicideItem::new,
+            () -> new Item.Properties().sword(ToolMaterial.NETHERITE, 4f, -2.4f).rarity(Rarity.EPIC).fireResistant().component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE));
+    public static final DeferredRegister.DataComponents DATA = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, VoidReaver.MODID);
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> SOULS = DATA.registerComponentType("souls",
+            b -> b.persistent(com.mojang.serialization.Codec.intRange(0, 5)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.voidreaver")).icon(() -> new ItemStack(EXECUTIONERS_BLADE.get()))
             .displayItems((params, out) -> {
                 out.accept(DEATH_WARRANT.get());
                 out.accept(EXECUTIONERS_BLADE.get());
+                out.accept(DEICIDE.get());
                 out.accept(TROPHY_ITEM.get());
             }).build());
 
@@ -100,6 +108,7 @@ public final class ModContent {
     }
 
     public static void register(IEventBus bus) {
+        DATA.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

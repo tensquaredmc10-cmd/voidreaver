@@ -133,6 +133,7 @@ public final class ArenaFight {
     public void reward(ServerLevel level) {
         for (ServerPlayer p : active(level)) {
             grant(level, p, "executioner_slain");
+            if (boss.nightmare()) grant(level, p, "nightmare_slain");
             if (present.contains(p.getUUID()) && !wasHit.contains(p.getUUID())) grant(level, p, "flawless");
         }
     }

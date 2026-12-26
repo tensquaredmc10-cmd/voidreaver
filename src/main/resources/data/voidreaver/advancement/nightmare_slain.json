@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "voidreaver:deicide"
+    },
+    "title": {
+      "translate": "advancement.voidreaver.nightmare_slain"
+    },
+    "description": {
+      "translate": "advancement.voidreaver.nightmare_slain.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "voidreaver:executioner_slain"
+}

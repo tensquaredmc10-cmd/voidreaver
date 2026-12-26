@@ -67,6 +67,7 @@ final class ClientShow {
         Move[] show = {Move.THREE_CUT, Move.LOW_REAP, Move.RETURNING_BLADES, Move.SHADOW_CLONES, Move.SHADOW_ZONES, Move.ARENA_SHOCKWAVE, Move.FINAL_VERDICT, Move.PARRY_STANCE};
         if (t == 80) boss.calm();
         if (t >= 100 && t < 900 && t % 100 == 0) boss.practice(level, show[t / 100 - 1]);
+        if (t == 880) { boss.discard(); boss = ExecutionerEntity.summon(level, Vec3.atBottomCenterOf(new BlockPos(8, -60, 8)), players.getFirst(), true); for (ServerPlayer p : players) p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModContent.DEICIDE.get())); }
         if (t == 900) boss.forcePhase(level, 2);
         if (t == 1000) boss.forcePhase(level, 3);
         if (t == 1120) boss.forcePhase(level, 4);
