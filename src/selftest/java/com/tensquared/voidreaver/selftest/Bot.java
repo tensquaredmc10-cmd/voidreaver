@@ -110,6 +110,7 @@ final class Bot {
         p.move(MoverType.SELF, new Vec3(want.x + kick.x, vy, want.z + kick.z));
         double f = p.onGround() ? 0.546 : 0.91;
         p.setDeltaMovement(Math.abs(kick.x * f) < 0.003 ? 0 : kick.x * f, 0, Math.abs(kick.z * f) < 0.003 ? 0 : kick.z * f);
+        p.fallDistance = 0;
         ack();
     }
 
@@ -163,7 +164,7 @@ final class Bot {
         if (b.open() || b.state() == ExecutionerEntity.State.IDLE || m == Move.MARKED_EXECUTION) {
             if (p.getAttackStrengthScale(0.5f) > 0.95f) {
                 if (p.onGround()) jump();
-                else if (vy < -0.05) { p.fallDistance = 0.3; hit(b); }
+                else if (vy < -0.05) { p.fallDistance = 0.3; hit(b); p.fallDistance = 0; }
             }
         }
         return Vec3.ZERO;

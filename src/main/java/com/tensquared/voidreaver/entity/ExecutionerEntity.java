@@ -101,6 +101,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private boolean lastBreathUsed, surfacing;
     private final List<Integer> maceHits = new ArrayList<>(), shots = new ArrayList<>(), totems = new ArrayList<>();
     private final Map<UUID, int[]> habits = new HashMap<>();      // per player: 0 healing, 1 running, 2 shielding, 3 pillaring
+    private final Map<UUID, Vec3> seenAt = new HashMap<>(), seenSpeed = new HashMap<>();
     private final List<Wave> waves = new ArrayList<>();
     private final List<Zone> zones = new ArrayList<>();
     private @Nullable DamageSource killingBlow;
@@ -235,6 +236,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         cooldowns.replaceAll((m, v) -> Math.max(0, v - 1));
         entityData.set(PACE, pace(move()));
         ServerPlayer target = target(level);
+        trackPlayers(level);
         if (target != null) readHabits(level);
         freeItself(level, target);
 
@@ -286,6 +288,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         cooldowns.clear();
         uses.clear();
         habits.clear();
+        seenAt.clear();
+        seenSpeed.clear();
         lastMove = moveBefore = null;
         lastBreathUsed = false;
         entityData.set(PHASE, 1);
@@ -405,13 +409,21 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
 
     // ---- reading the player
 
+    /** How far each player really moved since the last tick. */
+    private void trackPlayers(ServerLevel level) {
+        for (ServerPlayer p : fight.active(level)) {
+            Vec3 was = seenAt.put(p.getUUID(), p.position());
+            seenSpeed.put(p.getUUID(), was == null ? Vec3.ZERO : p.position().subtract(was));
+        }
+    }
+
     private void readHabits(ServerLevel level) {
         for (ServerPlayer p : fight.active(level)) {
             int[] h = habits.computeIfAbsent(p.getUUID(), k -> new int[4]);
             ItemStack use = p.isUsingItem() ? p.getUseItem() : ItemStack.EMPTY;
             boolean eating = !use.isEmpty() && use.has(DataComponents.CONSUMABLE);
             h[0] = eating ? h[0] + 1 : 0;
-            boolean away = flat(p) > 12 || flat(p) > 7 && p.isSprinting() && dir(p).dot(new Vec3(p.getX() - p.xOld, 0, p.getZ() - p.zOld)) > 0.15;
+            boolean away = flat(p) > 12 || flat(p) > 7 && p.isSprinting() && dir(p).dot(seenSpeed.getOrDefault(p.getUUID(), Vec3.ZERO)) > 0.15;
             h[1] = Mth.clamp(h[1] + (away ? 1 : -2), 0, 80);
             h[2] = Mth.clamp(h[2] + (p.isBlocking() ? 2 : -1), 0, 120);
             boolean pillar = p.onGround() && p.getY() > getY() + 2.4 && flat(p) < 12;
@@ -425,7 +437,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         if (h[3] > 20 && ready(Move.PILLAR_CLEAVE)) return Move.PILLAR_CLEAVE;
         if (h[0] > 5 && dist > 2.5 && ready(Move.SNAP_THROW)) return Move.SNAP_THROW;
         if (h[2] > 70 && dist < 5 && ready(Move.GUARD_BREAKER)) { h[2] = 0; return Move.GUARD_BREAKER; }
-        if (h[1] > 35 && dist > 6 && dist < 17 && ready(Move.CHAIN_PULL)) { h[1] = 0; return Move.CHAIN_PULL; }
+        if (h[1] > 24 && dist > 6 && dist < 17 && ready(Move.CHAIN_PULL)) { h[1] = 0; return Move.CHAIN_PULL; }
         return null;
     }
 
@@ -437,7 +449,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     private boolean uppercutReady(ServerLevel level) {
         if (maceHits.size() < 3 || !ready(Move.RISING_UPPERCUT)) return false;
         for (ServerPlayer p : fight.active(level)) {
-            double fall = p.yOld - p.getY(), h = p.getY() - (getY() + getBbHeight());
+            double fall = -seenSpeed.getOrDefault(p.getUUID(), Vec3.ZERO).y, h = p.getY() - (getY() + getBbHeight());
             if (p.getMainHandItem().is(Items.MACE) && !p.onGround() && fall > 0.25 && h > 1 && flat(p) < 4.5 && h / fall < Move.RISING_UPPERCUT.activeTicks() + 3) {
                 prey = p.getUUID();
                 return true;
@@ -832,7 +844,6 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         }
         if (s == State.INTRO || s == State.PHASE || s == State.VANISHING || s == State.HIDDEN || s == State.DEATH) return false;
         if (attacker instanceof ServerPlayer p && !p.isCreative() && !fight.isFighter(p)) return false;     // no sniping from outside the ring
-        if (blast || !(attacker instanceof Player)) amount *= 0.2f;
 
         if (source.is(DamageTypeTags.IS_PROJECTILE)) {
             shots.add(tickCount);
@@ -841,7 +852,6 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
                 level.sendParticles(ModContent.BLADE_GLINT.get(), getX(), getY() + 2.4, getZ(), 4, 0.6, 0.6, 0.6, 0);
                 return false;
             }
-            amount *= 0.5f;
         } else if (attacker instanceof ServerPlayer p && source.getDirectEntity() == p) {
             if (move() == Move.PARRY_STANCE && s == State.MOVE && strike == 1 && inFront(p)) {
                 parry(level, p, amount);
@@ -855,6 +865,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
     /** Called after armor and enchantments: one hit takes at most the cap, and never skips a phase. */
     public float limitDamage(DamageSource source, float amount) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
+        if (source.is(DamageTypeTags.IS_EXPLOSION) || !(source.getEntity() instanceof Player)) amount *= 0.2f;
+        else if (source.is(DamageTypeTags.IS_PROJECTILE)) amount *= 0.5f;
         amount = (float) (Math.min(amount, VRConfig.DAMAGE_CAP.get()) / healthScale());
         if (phase() < 4) amount = Math.min(amount, Math.max(0, getHealth() - (float) (getMaxHealth() * PHASE_ENDS[phase() - 1])));
         return amount;

@@ -32,7 +32,8 @@ import java.util.*;
 public final class SelfTest {
     static final String MODE = System.getProperty("voidreaver.selftest", "");
     private final List<String> report = new ArrayList<>();
-    private int failures;
+    private int failures, bossHits;
+    private final Map<String, Integer> other = new TreeMap<>();
     private MinecraftServer server;
     private ServerLevel level;
     private final List<Bot> bots = new ArrayList<>();
@@ -40,6 +41,10 @@ public final class SelfTest {
     private Vec3 mid;
 
     public SelfTest(IEventBus bus) {
+        if (MODE.equals("bots")) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {
+            if (!(e.getEntity() instanceof ServerPlayer)) return;
+            if (e.getSource().getEntity() instanceof ExecutionerEntity) bossHits++; else other.merge(e.getSource().type().msgId(), 1, Integer::sum);
+        });
         if (MODE.equals("bots")) NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> run(e.getServer()));
         if (MODE.equals("clients")) NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> ClientShow.tick(e.getServer()));
     }
@@ -120,6 +125,9 @@ public final class SelfTest {
         boss.setPos(mid);
         b.place(mid.add(0, 0, dist));
         b.heal();
+        b.p.setYRot(180);
+        b.p.yHeadRot = 180;
+        b.p.setXRot(0);
         b.p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
         for (var c : level.getEntitiesOfClass(ShadowCloneEntity.class, AABB.ofSize(mid, 100, 40, 100))) c.discard();
         for (var c : level.getEntitiesOfClass(ReturningBladeEntity.class, AABB.ofSize(mid, 100, 40, 100))) c.discard();
@@ -161,6 +169,7 @@ public final class SelfTest {
             // 1: stands still
             face(b, d);
             b.mind = Bot.Mind.IDLE;
+            bossHits = 0;
             boss.practice(level, m);
             int first = -1, t = 0;
             float lost = 0, before = b.p.getHealth();
@@ -169,7 +178,8 @@ public final class SelfTest {
                 ticks(1);
                 if (!b.p.isAlive()) { died = true; if (first < 0) first = t + 1; break; }
                 float now = b.p.getHealth();
-                if (now < before - 0.01) { if (first < 0) { first = t + 1; lost = before - now; } b.p.setHealth(20); now = 20; }
+                if (bossHits > 0 && now < before - 0.01) {
+                    bossHits = 0; if (first < 0) { first = t + 1; lost = before - now; } b.p.setHealth(20); now = 20; }
                 before = now;
             }
             int wind = m.strikes.stream().filter(x -> !x.has(Strike.FEINT)).findFirst().get().windup() + (m == Move.FALSE_SWING ? 10 : 0);
@@ -184,11 +194,13 @@ public final class SelfTest {
                 face(b, d);
                 b.mind = Bot.Mind.COUNTER;
                 b.side = s;
+                bossHits = 0;
                 boss.practice(level, m);
                 for (int k = 0; k < 160 && boss.state() != ExecutionerEntity.State.IDLE; k++) {
                     ticks(1);
                     if (!b.p.isAlive()) { hits++; break; }
-                    if (b.p.getHealth() < 19.9f) { hits++; b.p.setHealth(20); }
+                    if (bossHits > 0) { hits++; bossHits = 0; log("    hit by blow " + (boss.blow() + 1) + " side " + s + String.format(" at %.2f blocks", Math.hypot(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()))); }
+                    b.p.setHealth(20);
                 }
                 if (!b.p.isAlive()) { bots.remove(b); b.leave(); ticks(2); b = bot("DummyB" + m.ordinal() + s, 0, 4); boss.discard(); ready(b); }
             }
@@ -204,10 +216,12 @@ public final class SelfTest {
             for (int k = 0; k < 2; k++) {
                 face(b, 7);
                 b.mind = k == 0 ? Bot.Mind.IDLE : Bot.Mind.COUNTER;
+                bossHits = 0;
                 boss.practice(level, m);
                 for (int t = 0; t < (m == Move.SHADOW_ZONES ? 260 : 110); t++) {
                     ticks(1);
-                    if (b.p.getHealth() < 19.9f) { hits[k]++; b.p.setHealth(20); }
+                    if (bossHits > 0) { hits[k]++; bossHits = 0; }
+                    b.p.setHealth(20);
                 }
             }
             log("  " + m.animation + ": standing still " + hits[0] + " hits, countering " + hits[1]);
@@ -265,7 +279,7 @@ public final class SelfTest {
         check(hurt(src.source(DamageTypes.MACE_SMASH, b.p, b.p), 300) <= 40.01f, "a mace smash is capped at 40");
         float hit = hurt(src.playerAttack(b.p), 30), blast = hurt(src.explosion(b.p, b.p), 30);
         log("  same raw damage: sword " + hit + ", explosion " + blast);
-        check(blast < hit * 0.2f, "explosions do at least 80% less");
+        check(Math.abs(blast - hit * 0.2f) < 0.2f, "explosions do at least 80% less");
         for (var s : List.of(src.fall(), src.drown(), src.inWall(), src.lava(), src.cactus(), src.freeze())) check(hurt(s, 100) == 0, "immune to " + s.type().msgId());
         Arrow1: {
             var arrow = EntityType.ARROW.create(level, EntitySpawnReason.TRIGGERED);
@@ -274,7 +288,7 @@ public final class SelfTest {
             ticks(70);
             float one = hurt(src.arrow(arrow, b.p), 30), two = hurt(src.arrow(arrow, b.p), 30), three = hurt(src.arrow(arrow, b.p), 30);
             log("  arrows: " + one + ", " + two + ", " + three);
-            check(one > 0 && one < hit * 0.6f, "projectiles do half damage");
+            check(one > 0 && Math.abs(one - hit * 0.5f) < 0.2f, "projectiles do half damage");
             check(three == 0, "the third quick shot is deflected");
         }
         // sword time to kill, for the record
@@ -462,6 +476,7 @@ public final class SelfTest {
         b.p.setYRot(90);
         b.p.setXRot(0);
         s.use(level, b.p, InteractionHand.MAIN_HAND);
+        b.p.hurtMarked = true;
         ticks(15);
         log(String.format("  dash distance %.1f blocks", b.p.position().distanceTo(from)));
         check(b.p.getCooldowns().isOnCooldown(s), "the dash goes on cooldown");
@@ -482,11 +497,13 @@ public final class SelfTest {
             if (m != null && m != prev) { used.merge(m, 1, Integer::sum); row = m == last ? row + 1 : 1; worstRow = Math.max(worstRow, row); last = m; }
             prev = m;
             if (!b.p.isAlive()) { log("  the bot died in phase " + boss.phase() + " after " + t / 20 + " s to " + last); break; }
-            if (b.p.getHealth() < 19.9f) { hits++; hurtBy.merge(String.valueOf(last), 1, Integer::sum); b.p.setHealth(20); }
+            if (bossHits > 0) { bossHits = 0; hits++; hurtBy.merge(String.valueOf(last), 1, Integer::sum); }
+            b.p.setHealth(20);
             if (t % 40 == 0) b.side = -b.side;
         }
         log(String.format("  %d min %d s, boss at %.0f health in phase %d, bot was hit %d times %s", t / 1200, t / 20 % 60, boss.getHealth(), boss.phase(), hits, hurtBy));
         log("  moves used: " + used);
+        log("  damage to bots that was not from the boss: " + other);
         check(worstRow < 3, "never the same attack three times in a row (longest " + worstRow + ")");
         check(used.size() >= 6, "varied moves (" + used.size() + ")");
     }

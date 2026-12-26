@@ -26,7 +26,7 @@ jobs:
         if: always()
         env: { LIBGL_ALWAYS_SOFTWARE: "1" }
         run: |
-          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q imagemagick xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
           for c in clientOne clientTwo; do mkdir -p run/$c; printf 'renderDistance:5\nsimulationDistance:5\nmaxFps:30\ngraphicsMode:0\nonboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\n' > run/$c/options.txt; done
           rm -rf run/selftest/world
           ./gradlew runSelftestServer -Pst=clients --console=plain > server.log 2>&1 &
@@ -36,7 +36,7 @@ jobs:
           (for k in 1 2; do xvfb-run -a -s "-screen 0 1280x720x24" timeout 700 ./gradlew runSelftestClientTwo --console=plain > two$k.log 2>&1 || true; done) &
           for i in $(seq 1 480); do [ -f run/selftest/clients_result.txt ] && break; sleep 2; done
           sleep 8; grep selftest server.log | tail -20; grep -hE 'fps|ERROR|Exception' one.log two1.log two2.log | sort | uniq -c | sort -rn | head -30
-          ls run/clientOne/screenshots | wc -l
+          ls run/clientOne/screenshots | wc -l; ls run/clientOne/screenshots | head -3
       - name: Publish results
         if: always()
         run: |

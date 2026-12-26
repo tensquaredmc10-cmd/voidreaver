@@ -21,6 +21,12 @@ final class ClientShow {
     private static ExecutionerEntity boss;
     private static boolean left, back, done;
 
+    static {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) { p.setHealth(20); e.setCanceled(true); }                       // the camera crew must survive
+        });
+    }
+
     static void tick(MinecraftServer s) {
         ServerLevel level = s.overworld();
         var players = level.players();
@@ -65,6 +71,7 @@ final class ClientShow {
         if (t == 1300) for (ServerPlayer p : java.util.List.copyOf(players)) if (p.getName().getString().equals("TesterTwo")) { left = true; p.connection.disconnect(Component.literal("selftest relog")); }
         if (left && !back && t > 1360) for (ServerPlayer p : players) if (p.getName().getString().equals("TesterTwo") && boss.fighting()) { back = true; VoidReaver.LOG.info("[selftest] CLIENT RELOG OK fighter={} phase={}", boss.fight().isFighter(p), boss.phase()); t = Math.max(t, 5000); }
         if (t > 1400 && t < 5000 && !boss.fighting()) { VoidReaver.LOG.info("[selftest] boss reset while waiting"); t = 5000; }
+        if (players.isEmpty()) return;
         if (t == 5100 || t == 9000 && !back) { boss.setHealth(1); boss.hurtServer(level, level.damageSources().playerAttack(players.getFirst()), 50); }
         if (boss.isRemoved() && t > 5100) {
             done = true;
