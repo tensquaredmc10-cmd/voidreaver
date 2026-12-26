@@ -41,6 +41,11 @@ public record Strike(int windup, Shape shape, double range, double width, double
         return new Strike(windup, Shape.CAST, 0, 0, 0, 0, 0, 0);
     }
 
+    /** A throw: the aim is fixed {@code lock} ticks before the release. */
+    public static Strike toss(int windup, int lock) {
+        return new Strike(windup, Shape.CAST, 0, 0, 0, lock, 0, 0);
+    }
+
     public static Strike feint(int windup) {
         return new Strike(windup, Shape.CAST, 0, 0, 0, 0, 0, FEINT);
     }

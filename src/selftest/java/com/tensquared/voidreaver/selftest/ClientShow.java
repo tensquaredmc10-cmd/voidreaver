@@ -41,8 +41,8 @@ final class ClientShow {
                 ServerPlayer p = players.get(i);
                 p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 p.teleportTo(level, mid.x + (i == 0 ? 0 : 3), mid.y, mid.z + 7, java.util.Set.of(), 180, -8, true);
-                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100000, 20));
-                p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100000, 3));
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100000, 20, true, false));
+                p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100000, 3, true, false));
                 p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModContent.EXECUTIONERS_BLADE.get()));
                 p.getInventory().add(new ItemStack(ModContent.DEATH_WARRANT.get()));
                 p.getInventory().add(new ItemStack(ModContent.TROPHY_ITEM.get()));

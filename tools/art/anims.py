@@ -8,7 +8,7 @@ BODY = JAVA[JAVA.index("public enum Move {"):JAVA.index("public enum Group")]
 MOVES = {}
 for part in re.split(r"\n    (?=[A-Z_]+\(\")", BODY)[1:]:
     head = re.match(r'[A-Z_]+\("(\w+)", \d+, Group\.\w+, \d+, [\d.]+, [\d.]+, \d+, (\d+),', part)
-    MOVES[head[1]] = ([int(n) for n in re.findall(r"(?:arc|line|ring|cast|feint|column|impact)\((\d+)", part)], int(head[2]))
+    MOVES[head[1]] = ([int(n) for n in re.findall(r"(?:arc|line|ring|cast|toss|feint|column|impact)\((\d+)", part)], int(head[2]))
 assert len(MOVES) == 20, MOVES
 
 BONES = ("hips", "torso", "chest", "head", "arm_right", "forearm_right", "hand_right", "blade", "arm_left", "forearm_left", "hand_left",

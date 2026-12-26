@@ -428,7 +428,9 @@ public final class SelfTest {
 
     private void phasesAndDeath() {
         Bot b = bot("Slayer", 0, 4);
+        b.mind = Bot.Mind.COUNTER;
         ready(b);
+        bossHits = 0;
         for (int want = 2; want <= 4; want++) {
             int guard = 0;
             while (boss.phase() < want && guard++ < 60) { hurt(level.damageSources().playerAttack(b.p), 5000); if (boss.phase() < want) boss.calm(); b.heal(); }
@@ -447,6 +449,7 @@ public final class SelfTest {
         check(items.contains(ModContent.EXECUTIONERS_BLADE.get()) || b.p.getInventory().contains(new ItemStack(ModContent.EXECUTIONERS_BLADE.get())), "drops one Executioner's Blade " + items);
         for (String a : new String[]{"executioner_slain", "flawless"}) {
             var h = server.getAdvancements().get(VoidReaver.id(a));
+            if (a.equals("flawless")) check(bossHits > 0 || h != null && b.p.getAdvancements().getOrStartProgress(h).isDone(), "the hidden no-hit advancement is granted (hits taken " + bossHits + ")");
             log("  advancement " + a + ": " + (h != null && b.p.getAdvancements().getOrStartProgress(h).isDone()));
             if (a.equals("executioner_slain")) check(h != null && b.p.getAdvancements().getOrStartProgress(h).isDone(), "the win advancement is granted");
         }
@@ -505,6 +508,7 @@ public final class SelfTest {
         log("  moves used: " + used);
         log("  damage to bots that was not from the boss: " + other);
         check(worstRow < 3, "never the same attack three times in a row (longest " + worstRow + ")");
+        check(!boss.isAlive(), "a player who reads the cues can beat it");
         check(used.size() >= 6, "varied moves (" + used.size() + ")");
     }
 }

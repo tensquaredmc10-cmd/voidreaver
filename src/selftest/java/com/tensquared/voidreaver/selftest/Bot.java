@@ -34,7 +34,8 @@ final class Bot {
     private double vy;
     int side = 1;
     private Move seen;
-    private int since;
+    private int since, dodgeKey = -1;
+    private Vec3 dodge = Vec3.ZERO;
 
     Bot(ServerLevel level, String name, Vec3 at) {
         this.level = level;
@@ -123,6 +124,7 @@ final class Bot {
         if (m != seen) { seen = m; since = 0; } else since++;
 
         // things on the ground come first
+        Vec3 push = Vec3.ZERO;
         for (MarkerEntity k : level.getEntitiesOfClass(MarkerEntity.class, p.getBoundingBox().inflate(40))) {
             Vec3 q = p.position().subtract(k.position());
             double r = Math.hypot(q.x, q.z);
@@ -130,15 +132,17 @@ final class Bot {
                 double gap = r - k.radius(0);
                 if (gap > 0 && gap < 1.9) jump();
             } else if ((k.kind() == MarkerEntity.ZONE || k.kind() == MarkerEntity.WARNING && m != Move.LOW_REAP) && r < k.radius(0) + 0.7)
-                return (r < 0.05 ? sideways : new Vec3(q.x / r, 0, q.z / r)).scale(0.28);
+                push = push.add((r < 0.05 ? sideways : new Vec3(q.x / r, 0, q.z / r)).scale(k.radius(0) + 0.8 - r));
         }
-        for (ReturningBladeEntity k : level.getEntitiesOfClass(ReturningBladeEntity.class, p.getBoundingBox().inflate(4))) {
+        if (push.lengthSqr() > 1e-4) return push.normalize().scale(0.28);
+        for (ReturningBladeEntity k : level.getEntitiesOfClass(ReturningBladeEntity.class, p.getBoundingBox().inflate(9))) {
             Vec3 q = p.position().subtract(k.position());
             if (k.getY() < b.getY() + 0.7 && Math.hypot(q.x, q.z) < 3.2) { jump(); continue; }
             Vec3 v = k.position().subtract(new Vec3(k.xOld, k.yOld, k.zOld));
             double cross = v.x * q.z - v.z * q.x;
-            Vec3 dodge = new Vec3(-v.z, 0, v.x);
-            if (dodge.lengthSqr() > 1e-4 && Math.hypot(q.x, q.z) < 4) return dodge.normalize().scale(cross >= 0 ? 0.28 : -0.28);
+            Vec3 away = new Vec3(-v.z, 0, v.x);
+            double speed = Math.hypot(v.x, v.z);
+            if (speed > 0.1 && v.x * q.x + v.z * q.z > 0 && Math.abs(cross) / speed < 1.3) return away.normalize().scale(cross >= 0 ? 0.28 : -0.28);
         }
         for (ShadowCloneEntity c : level.getEntitiesOfClass(ShadowCloneEntity.class, p.getBoundingBox().inflate(3.2))) {
             p.attack(c);
@@ -147,14 +151,17 @@ final class Bot {
 
         if (m != null && since > 4) {
             Strike s = m.strikes.get(Math.min(b.blow(), m.strikes.size() - 1));
-            int left = b.ticksLeft();
+            int left = b.ticksLeft(), key = m.ordinal() * 100 + b.blow();
+            if (left <= Math.max(7, s.lock()) && dodgeKey != key) { dodgeKey = key; dodge = sideways; }                 // pick a side once per blow
+            if (left > Math.max(7, s.lock())) dodgeKey = -1;
+            boolean dash = s.lunge() > 2;
             switch (s.shape()) {
                 case RING -> { if (left == 5) jump(); return Vec3.ZERO; }
-                case IMPACT -> { return left < s.lock() + 1 ? sideways.scale(0.28) : Vec3.ZERO; }
-                case COLUMN, CAST -> { return mind == Mind.FIGHT && m != Move.PARRY_STANCE && flat > 3 ? out.scale(-0.2) : Vec3.ZERO; }
+                case IMPACT -> { if (left > s.lock()) { dodgeKey = -1; return Vec3.ZERO; } if (dodgeKey != key) { dodgeKey = key; dodge = sideways; } return dodge.scale(0.28); }
+                case COLUMN, CAST -> { if (s.lock() > 0 && left <= s.lock()) return sideways.scale(0.28); return mind == Mind.FIGHT && m != Move.PARRY_STANCE && flat > 3 ? out.scale(-0.2) : Vec3.ZERO; }
                 default -> {
                     if (s.shape() == Strike.Shape.ARC && s.width() >= 60) return out.scale(m == Move.VANISH_STRIKE ? 0.28 : 0.2158);
-                    return left <= Math.max(7, s.lock()) ? sideways.scale(0.28) : Vec3.ZERO;
+                    return left <= Math.max(7, s.lock()) ? (dash ? dodge : sideways).scale(0.28) : Vec3.ZERO;
                 }
             }
         }

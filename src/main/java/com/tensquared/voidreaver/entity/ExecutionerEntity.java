@@ -508,7 +508,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
                 spotMarker.setPos(g.x, g.y + 0.04, g.z);
             }
         }
-        if (left == s.lock() && s.shape() != Strike.Shape.CAST && !s.has(Strike.FEINT)) glint(level, m.lethal());
+        if (left == s.lock() && (s.shape() != Strike.Shape.CAST || s.lock() > 0) && !s.has(Strike.FEINT)) glint(level, m.lethal());
 
         if (m == Move.FINAL_VERDICT || m == Move.PILLAR_CLEAVE) leap(m, left);
         else if (s.lunge() > 0 && left < Facing.LUNGE_TICKS) {
@@ -557,7 +557,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         switch (m) {
             case RETURNING_BLADES -> {
                 say(level, ModContent.SWING_HEAVY.get(), 2f, 1.2f);
-                for (int a = -20; a <= 20; a += 20) ReturningBladeEntity.spawn(level, this, forward().yRot((float) Math.toRadians(a)), 1.0, 2.5, true);
+                for (int a = -28; a <= 28; a += 28) ReturningBladeEntity.spawn(level, this, forward().yRot((float) Math.toRadians(a)), 1.0, 2.5, true);
                 return;
             }
             case SNAP_THROW -> {
@@ -713,11 +713,11 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         for (int tries = 0; at.size() < want && tries < 60; tries++) {
             double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * (fight.radius - 5);
             Vec3 p = fight.center.add(Math.cos(a) * r, 0, Math.sin(a) * r);
-            if (at.stream().allMatch(q -> q.distanceTo(p) > 9)) at.add(p);
+            if (at.stream().allMatch(q -> q.distanceTo(p) > 10.8)) at.add(p);
         }
         for (Vec3 p : at) {
             Vec3 g = ground(level, p);
-            zones.add(new Zone(g, 3.2, 0.013, new int[]{0}, 230));
+            zones.add(new Zone(g, 3.2, 0.010, new int[]{0}, 230));
             MarkerEntity.spawn(level, this, MarkerEntity.WARNING, g, 3.2, 0, 30);
         }
     }

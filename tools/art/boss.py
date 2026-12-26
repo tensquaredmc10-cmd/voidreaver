@@ -200,6 +200,8 @@ def painter(stage, clone=False):
             raise KeyError(mat)
         C *= (.86 + .14 * np.clip(P[:, 1] / 50, 0, 1.2))[:, None]
 
+        C = np.clip(C * 1.42 + .012, 0, 1)                                    # bright enough to read at night
+
         hot = np.clip(col * .55 + .55, 0, 1)
         def light(mask, core):
             k = np.where(core, 1., .0)[:, None]

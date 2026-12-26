@@ -12,9 +12,9 @@ public enum Move {
     //            animation        phase group             weight range     cooldown  recover (punish window), blows...
     // ---- Phase 1: Duel
     THREE_CUT("three_cut", 1, Group.NORMAL, 10, 0, 6.0, 40, 20,
-            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 26, 3, 5, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
+            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 23, 3, 6, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
     HEADSMAN_CHAIN("headsman_chain", 1, Group.NORMAL, 8, 0, 6.0, 110, 26,
-            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 26, 3, 5, 0.8), arc(10, 4.4, 26, 3, 5, 0.8),
+            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 23, 3, 6, 0.8), arc(10, 4.4, 23, 3, 6, 0.8),
             line(16, 5.0, 0.8, 3, 6, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
     FALSE_SWING("false_swing", 1, Group.NORMAL, 7, 0, 5.5, 90, 18,
             feint(10), arc(12, 4.0, 80, 3, 3, 0.0).with(HEAVY)),
@@ -28,7 +28,7 @@ public enum Move {
     VANISH_STRIKE("vanish_strike", 2, Group.NORMAL, 9, 0, 40.0, 160, 24,
             arc(14, 4.0, 60, 5, 3, 0.0).with(HEAVY)),
     RETURNING_BLADES("returning_blades", 2, Group.NORMAL, 8, 5.0, 20.0, 130, 18,
-            cast(12)),
+            toss(12, 3)),
     SHADOW_CLONES("shadow_clones", 2, Group.NORMAL, 6, 0, 30.0, 340, 20,
             cast(16)),
     LOW_REAP("low_reap", 2, Group.NORMAL, 8, 0, 4.5, 80, 20,
@@ -47,7 +47,7 @@ public enum Move {
             impact(28, 2.7, 0, 13).with(LETHAL | UNBLOCKABLE | HEAVY)),
     // ---- Punishers: only used when the player asks for it
     SNAP_THROW("snap_throw", 1, Group.PUNISHER, 0, 0, 40.0, 70, 10,
-            cast(12)),
+            toss(12, 5)),
     CHAIN_PULL("chain_pull", 1, Group.PUNISHER, 0, 6.0, 17.0, 120, 18,
             line(14, 18.0, 0.55, 2, 6, 0.0).with(PULL), arc(12, 4.4, 28, 3, 5, 0.6)),
     GUARD_BREAKER("guard_breaker", 1, Group.PUNISHER, 0, 0, 5.0, 100, 22,
