@@ -33,6 +33,7 @@ public final class SelfTest {
     static final String MODE = System.getProperty("voidreaver.selftest", "");
     private final List<String> report = new ArrayList<>();
     private int failures, bossHits;
+    private boolean trace;
     private final Map<String, Integer> other = new TreeMap<>();
     private MinecraftServer server;
     private ServerLevel level;
@@ -43,7 +44,12 @@ public final class SelfTest {
     public SelfTest(IEventBus bus) {
         if (MODE.equals("bots")) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer)) return;
-            if (e.getSource().getEntity() instanceof ExecutionerEntity) bossHits++; else other.merge(e.getSource().type().msgId(), 1, Integer::sum);
+            if (e.getSource().getEntity() instanceof ExecutionerEntity x) {
+                bossHits++;
+                Entity d = e.getSource().getDirectEntity();
+                if (trace) log(String.format("      trace: %s by %s, %s %s blow %d, ticks left %d, %.2f blocks, angle %.1f, damage %.1f", e.getSource().type().msgId(), d == null ? "?" : d.getType().toShortString(), x.state(), x.move(), x.blow(), x.ticksLeft(),
+                        Math.hypot(e.getEntity().getX() - x.getX(), e.getEntity().getZ() - x.getZ()), Strike.wrap(Facing.yawTo(e.getEntity().getX() - x.getX(), e.getEntity().getZ() - x.getZ()) - x.facing()), e.getNewDamage()));
+            } else other.merge(e.getSource().type().msgId(), 1, Integer::sum);
         });
         if (MODE.equals("bots")) NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> run(e.getServer()));
         if (MODE.equals("clients")) NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> ClientShow.tick(e.getServer()));
@@ -169,6 +175,7 @@ public final class SelfTest {
             if (m.strikes.stream().allMatch(x -> x.shape() == Strike.Shape.CAST) || m == Move.RISING_UPPERCUT) continue;
             double d = m == Move.DASH_SLASH || m == Move.CHAIN_PULL ? 7 : m == Move.MARKED_EXECUTION ? 8 : 3;
             // 1: stands still
+            trace = false;
             face(b, d);
             b.mind = Bot.Mind.IDLE;
             bossHits = 0;
@@ -190,11 +197,13 @@ public final class SelfTest {
             else check(first > 0, m.animation + " hits a player who stands still");
             if (m != Move.GRAB && m != Move.VANISH_STRIKE) check(Math.abs(first - wind) <= 1, m.animation + " lands on its listed tick");
             if (died) { bots.remove(b); b.leave(); ticks(2); boss.reset(level); b = bot("Dummy" + m.ordinal(), 0, 4); boss.discard(); ready(b); }
+            trace = false;
             // 2: uses the counter, both ways round
             int hits = 0;
             for (int s = -1; s <= 1; s += 2) {
                 face(b, d);
                 b.mind = Bot.Mind.COUNTER;
+                trace = true;
                 b.side = s;
                 bossHits = 0;
                 boss.practice(level, m);
@@ -218,6 +227,7 @@ public final class SelfTest {
             for (int k = 0; k < 2; k++) {
                 face(b, 7);
                 b.mind = k == 0 ? Bot.Mind.IDLE : Bot.Mind.COUNTER;
+                trace = k == 1;
                 bossHits = 0;
                 boss.practice(level, m);
                 for (int t = 0; t < (m == Move.SHADOW_ZONES ? 260 : 110); t++) {
@@ -230,6 +240,7 @@ public final class SelfTest {
             check(hits[0] > 0, m.animation + " hits a player who stands still");
             check(hits[1] == 0, m.animation + " can be avoided completely");
         }
+        trace = false;
         // parry
         face(b, 2.5);
         b.mind = Bot.Mind.IDLE;
