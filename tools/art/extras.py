@@ -82,41 +82,12 @@ def barrier():
     m.write([("arena_barrier.png", to8(np.dstack([np.clip(col, 0, 1), al])))], 70, 24)
 
 
-def blade_item(name="executioners_blade", glow=M, rune=V, trim=(.5, .41, .36), dark=1.):
-    """The sword you win: a 3D model in hand, a flat icon in the inventory."""
-    n = 32; I = np.zeros((n, n, 4)); rg = np.random.default_rng(4)
-    for t in np.arange(0, 30, .25):                                          # guard at bottom-left, tip top-right
-        cx, cy = 8.5 + t * .72, 23.5 - t * .72
-        if t > 28.6: continue
-        for s in np.arange(-3.1, 3.2, .25):
-            x, y = int(round(cx + s * .71)), int(round(cy + s * .71))
-            if 0 <= x < n and 0 <= y < n and t > 1.4:
-                e = s > 2.4; k = .32 * dark + .13 * (s > .6) + .08 * rg.random() - .12 * (s < -2.2)
-                I[y, x] = [*(glow * .55 + .45), 1] if e else [k * .9, k * .88, k * 1.06, 1]
-    for t in range(6, 26, 4): I[int(23.5 - t * .72), int(8.5 + t * .72)] = [*rune, 1]
-    for s in range(-4, 5):
-        x, y = 9 + s, 23 + s
-        if 0 <= x < n and 0 <= y < n: I[y, x] = I[max(0, y - 1), x] = [*(np.array(trim) * 1.04), 1]
-    for t in range(1, 7): I[23 + t, 9 - t] = [.30, .19, .18, 1]; I[min(31, 24 + t), 9 - t] = [.17, .11, .12, 1]
-    I[30:32, 1:3] = [.55, .46, .40, 1]
-    save(to8(I), f"item/{name}.png")
-    # 3D: texture strip 32x32: columns = steel, edge, trim, grip
-    T = np.ones((32, 32, 4)); y, x = np.mgrid[0:32, 0:32]; st = rg.random((32, 32)) * .07
-    T[..., :3] = (.30 + st + .06 * (x % 16 > 9))[..., None] * np.array([.95, .93, 1.12])
-    T[:, 6:8, :3] *= .55; T[::5, 6:8, :3] = rune; T[:, :16, :3] *= dark
-    T[:, 16:20, :3] = glow * .5 + .5; T[:, 20:26, :3] = (np.array(trim) * (.8 + .3 * rg.random((32, 6, 1)))); T[:, 26:, :3] = np.array([.26, .17, .17]) * (.7 + .5 * ((y[:, 26:, None] + x[:, 26:, None]) % 4 < 2))
-    save(to8(T), f"item/{name}_3d.png")
-    def el(f, t, uv): return {"from": f, "to": t, "faces": {k: {"uv": uv, "texture": "#0"} for k in ("north", "south", "east", "west", "up", "down")}}
-    S, E, G, H = [0, 0, 8, 16], [8, 0, 10, 16], [10, 0, 13, 6], [13, 0, 16, 10]
-    dump(f"models/item/{name}_in_hand.json", {"textures": {"0": f"voidreaver:item/{name}_3d", "particle": f"voidreaver:item/{name}_3d"},
-         "elements": [el([7.4, -6, 7.4], [8.6, 4, 8.6], H), el([7, -7.6, 7], [9, -6, 9], G), el([7, 4, 4.2], [9, 5.6, 12], G), el([7.5, 5.6, 5], [8.5, 30, 10.6], S), el([7.7, 5.6, 4.2], [8.3, 30.6, 5], E),
-                      el([7.2, 7, 10.2], [8.8, 27, 11.4], G), el([7.5, 30, 7], [8.5, 31.6, 10.6], S), el([7.7, 30.6, 4.2], [8.3, 31.8, 7], E)],
-         "display": {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 7.5, 1], "scale": [.95, .95, .95]}, "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 7.5, 1], "scale": [.95, .95, .95]},
-                     "firstperson_righthand": {"rotation": [-40, 62, 28], "translation": [2, 1.8, -1], "scale": [.40, .40, .40]}, "firstperson_lefthand": {"rotation": [-40, 62, 28], "translation": [2, 1.8, -1], "scale": [.40, .40, .40]}}})
-    dump(f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"voidreaver:item/{name}"}})
-    flatm = {"type": "minecraft:model", "model": f"voidreaver:item/{name}"}
-    dump(f"items/{name}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": ["gui", "ground", "fixed", "on_shelf"], "model": flatm}],
-                                                    "fallback": {"type": "minecraft:model", "model": f"voidreaver:item/{name}_in_hand"}}})
+def blade_defs():
+    """Flat icon in menus and on the ground, 3D model in hand."""
+    for n in ("executioners_blade", "deicide"):
+        dump(f"models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"voidreaver:item/{n}"}})
+        dump(f"items/{n}.json", {"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": ["gui", "ground", "fixed", "on_shelf"], "model": {"type": "minecraft:model", "model": f"voidreaver:item/{n}"}}],
+                                           "fallback": {"type": "minecraft:model", "model": f"voidreaver:item/{n}_in_hand"}}})
 
 
 def warrant():
@@ -242,8 +213,8 @@ def icon(m, img, glow):
 
 
 def main():
-    import anims
-    thrown_blade(); markers(); barrier(); blade_item(); blade_item("deicide", GOLD, HOT, (.86, .62, .20), .55); warrant(); trophy(); small(); divine()
+    import anims, weapons
+    weapons.main(); blade_defs(); thrown_blade(); markers(); barrier(); warrant(); trophy(); small(); divine()
     m = boss.build(); m.pack(); m.anims = anims.all_anims(); tex = []
     for s in range(boss.STAGES):
         a, g = m.paint(boss.painter(s)); tex += [(f"last_executioner_{s}.png", a), (f"last_executioner_{s}_glowmask.png", g)]

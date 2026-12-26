@@ -24,6 +24,7 @@ public final class ClientEye {
         Minecraft mc = Minecraft.getInstance();
         t++;
         mc.options.pauseOnLostFocus = false;
+        if (mc.player != null) mc.options.setCameraType(t / 15 % 4 == 3 ? net.minecraft.client.CameraType.THIRD_PERSON_FRONT : net.minecraft.client.CameraType.FIRST_PERSON);
         if (mc.screen instanceof DisconnectedScreen && ++gone > 40) mc.stop();
         if (mc.level == null || mc.player == null) return;
         if (t % 200 == 0) VoidReaver.LOG.info("[selftest] client in world, fps {}", mc.getFps());
