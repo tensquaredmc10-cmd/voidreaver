@@ -819,6 +819,8 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         cooldowns.clear();
         surfacing = m != Move.VANISH_STRIKE;
         idle(0);
+        ServerPlayer t = target(level);
+        if (t != null) turnTo(t, 360);
         startMove(level, m);
         surfacing = false;
     }

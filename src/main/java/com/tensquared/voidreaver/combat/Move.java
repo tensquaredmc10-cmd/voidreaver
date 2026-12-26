@@ -35,7 +35,7 @@ public enum Move {
             ring(13, 4.6, 4).with(HEAVY)),
     // ---- Phase 3: Execution
     FAST_CHAIN("fast_chain", 3, Group.NORMAL, 11, 0, 6.0, 60, 16,
-            arc(10, 4.2, 18, 3, 6, 0.7), arc(10, 4.2, 23, 3, 6, 0.6), arc(10, 4.2, 23, 3, 6, 0.4), arc(12, 3.5, 100, 3, 3, 0.0).with(HEAVY)),
+            arc(10, 4.2, 14, 3, 6, 0.7), arc(10, 4.2, 23, 3, 6, 0.6), arc(10, 4.2, 23, 3, 6, 0.4), arc(12, 3.5, 100, 3, 3, 0.0).with(HEAVY)),
     ARENA_SHOCKWAVE("arena_shockwave", 3, Group.NORMAL, 8, 0, 40.0, 180, 22,
             cast(16).with(HEAVY)),
     SHADOW_ZONES("shadow_zones", 3, Group.NORMAL, 7, 0, 40.0, 420, 10,
