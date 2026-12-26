@@ -33,7 +33,7 @@ public final class SelfTest {
     static final String MODE = System.getProperty("voidreaver.selftest", "");
     private final List<String> report = new ArrayList<>();
     private int failures, bossHits;
-    private boolean trace;
+    private boolean trace, zonesOnly;
     private final Map<String, Integer> other = new TreeMap<>();
     private MinecraftServer server;
     private ServerLevel level;
@@ -45,6 +45,7 @@ public final class SelfTest {
         if (MODE.equals("bots")) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer)) return;
             if (e.getSource().getEntity() instanceof ExecutionerEntity x) {
+                if (zonesOnly && !e.getSource().is(ModContent.SHADOW)) return;
                 bossHits++;
                 Entity d = e.getSource().getDirectEntity();
                 if (trace) log(String.format("      trace: %s by %s, %s %s blow %d, ticks left %d, %.2f blocks, angle %.1f, damage %.1f", e.getSource().type().msgId(), d == null ? "?" : d.getType().toShortString(), x.state(), x.move(), x.blow(), x.ticksLeft(),
@@ -228,6 +229,7 @@ public final class SelfTest {
                 face(b, 7);
                 b.mind = k == 0 ? Bot.Mind.IDLE : Bot.Mind.COUNTER;
                 trace = k == 1;
+                zonesOnly = m == Move.SHADOW_ZONES;
                 bossHits = 0;
                 boss.practice(level, m);
                 for (int t = 0; t < (m == Move.SHADOW_ZONES ? 260 : 110); t++) {
@@ -240,7 +242,7 @@ public final class SelfTest {
             check(hits[0] > 0, m.animation + " hits a player who stands still");
             check(hits[1] == 0, m.animation + " can be avoided completely");
         }
-        trace = false;
+        trace = zonesOnly = false;
         // parry
         face(b, 2.5);
         b.mind = Bot.Mind.IDLE;
