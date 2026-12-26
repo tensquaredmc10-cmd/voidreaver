@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "voidreaver:executioners_trophy"
+    },
+    "title": {
+      "translate": "advancement.voidreaver.flawless"
+    },
+    "description": {
+      "translate": "advancement.voidreaver.flawless.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "voidreaver:executioner_slain"
+}

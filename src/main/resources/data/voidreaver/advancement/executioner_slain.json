@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "voidreaver:executioners_blade"
+    },
+    "title": {
+      "translate": "advancement.voidreaver.executioner_slain"
+    },
+    "description": {
+      "translate": "advancement.voidreaver.executioner_slain.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "voidreaver:root"
+}

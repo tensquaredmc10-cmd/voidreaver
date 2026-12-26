@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "voidreaver:block/executioners_trophy"
+  },
+  "facing=east": {
+   "model": "voidreaver:block/executioners_trophy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "voidreaver:block/executioners_trophy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "voidreaver:block/executioners_trophy",
+   "y": 270
+  }
+ }
+}

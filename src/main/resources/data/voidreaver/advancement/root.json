@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "voidreaver:death_warrant"
+    },
+    "title": {
+      "translate": "advancement.voidreaver.root"
+    },
+    "description": {
+      "translate": "advancement.voidreaver.root.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:block/deepslate_tiles"
+  },
+  "criteria": {
+    "warrant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voidreaver:death_warrant"
+          }
+        ]
+      }
+    }
+  }
+}

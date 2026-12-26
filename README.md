@@ -1,0 +1,19 @@
+# VoidReaver: The Last Executioner
+
+One boss for Minecraft **1.21.11** on **NeoForge 21.11.42+**. Requires **GeckoLib 5.4.5+** (NeoForge 1.21.11 build), on both client and server.
+
+**Status: this source has not been compiled or run in Minecraft yet.** The GitHub workflow in `.github/workflows/build.yml` does the first compile and a dedicated-server smoke test.
+
+## Install (once the .jar is built)
+1. Install NeoForge 21.11.48 (or newer 21.11.x) for Minecraft 1.21.11, with Java 21.
+2. Put `voidreaver-neoforge-1.21.11-1.0.0.jar` and `geckolib-neoforge-1.21.11-5.4.5.jar` (or newer 5.4.x) in `mods`. On a server, do the same there.
+
+## Use
+- Craft a **Death Warrant**: 7 Echo Shards, 1 Nether Star, 1 Heavy Core (`EEE / ENE / EHE`). Use it on open ground.
+- Commands (operators): `/executioner spawn`, `/executioner phase <1-4>`, `/executioner reset`.
+- Settings: `config/voidreaver-common.toml` (health, damage, speed, damage cap, arena size, block breaking) and `config/voidreaver-client.toml` (screen shake, music volume), or Mods > VoidReaver > Config.
+
+## Source
+- `src/main/java/.../combat`: attack table, hit shapes, damage maths. No Minecraft code. `tools/sim/run.sh` tests that every attack can be dodged.
+- `blockbench/`: editable models (Blockbench with the GeckoLib plugin).
+- `tools/art`, `tools/audio`: generators for every texture, animation and sound.

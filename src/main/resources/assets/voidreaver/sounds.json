@@ -1,0 +1,444 @@
+{
+ "cue.three_cut": {
+  "subtitle": "subtitles.voidreaver.cue.three_cut",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/three_cut",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.headsman_chain": {
+  "subtitle": "subtitles.voidreaver.cue.headsman_chain",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/headsman_chain",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.false_swing": {
+  "subtitle": "subtitles.voidreaver.cue.false_swing",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/false_swing",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.dash_slash": {
+  "subtitle": "subtitles.voidreaver.cue.dash_slash",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/dash_slash",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.grab": {
+  "subtitle": "subtitles.voidreaver.cue.grab",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/grab",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.parry_stance": {
+  "subtitle": "subtitles.voidreaver.cue.parry_stance",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/parry_stance",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.vanish_strike": {
+  "subtitle": "subtitles.voidreaver.cue.vanish_strike",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/vanish_strike",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.returning_blades": {
+  "subtitle": "subtitles.voidreaver.cue.returning_blades",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/returning_blades",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.shadow_clones": {
+  "subtitle": "subtitles.voidreaver.cue.shadow_clones",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/shadow_clones",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.low_reap": {
+  "subtitle": "subtitles.voidreaver.cue.low_reap",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/low_reap",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.fast_chain": {
+  "subtitle": "subtitles.voidreaver.cue.fast_chain",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/fast_chain",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.arena_shockwave": {
+  "subtitle": "subtitles.voidreaver.cue.arena_shockwave",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/arena_shockwave",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.shadow_zones": {
+  "subtitle": "subtitles.voidreaver.cue.shadow_zones",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/shadow_zones",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.marked_execution": {
+  "subtitle": "subtitles.voidreaver.cue.marked_execution",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/marked_execution",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.final_verdict": {
+  "subtitle": "subtitles.voidreaver.cue.final_verdict",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/final_verdict",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.snap_throw": {
+  "subtitle": "subtitles.voidreaver.cue.snap_throw",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/snap_throw",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.chain_pull": {
+  "subtitle": "subtitles.voidreaver.cue.chain_pull",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/chain_pull",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.guard_breaker": {
+  "subtitle": "subtitles.voidreaver.cue.guard_breaker",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/guard_breaker",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.pillar_cleave": {
+  "subtitle": "subtitles.voidreaver.cue.pillar_cleave",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/pillar_cleave",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "cue.rising_uppercut": {
+  "subtitle": "subtitles.voidreaver.cue.rising_uppercut",
+  "sounds": [
+   {
+    "name": "voidreaver:cue/rising_uppercut",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "boss.swing": {
+  "subtitle": "subtitles.voidreaver.boss.swing",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/swing_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/swing_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/swing_3",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.swing_heavy": {
+  "subtitle": "subtitles.voidreaver.boss.swing_heavy",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/swing_heavy_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/swing_heavy_2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.hit": {
+  "subtitle": "subtitles.voidreaver.boss.hit",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/hit_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/hit_2",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.glint": {
+  "subtitle": "subtitles.voidreaver.boss.glint",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/glint",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.slam": {
+  "subtitle": "subtitles.voidreaver.boss.slam",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/slam",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.execute": {
+  "subtitle": "subtitles.voidreaver.boss.execute",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/execute",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.parried": {
+  "subtitle": "subtitles.voidreaver.boss.parried",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/parried",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.deflect": {
+  "subtitle": "subtitles.voidreaver.boss.deflect",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/deflect",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.vanish": {
+  "subtitle": "subtitles.voidreaver.boss.vanish",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/vanish",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.clone_death": {
+  "subtitle": "subtitles.voidreaver.boss.clone_death",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/clone_death",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.zone_burst": {
+  "subtitle": "subtitles.voidreaver.boss.zone_burst",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/zone_burst",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.chain_hit": {
+  "subtitle": "subtitles.voidreaver.boss.chain_hit",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/chain_hit",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.stagger": {
+  "subtitle": "subtitles.voidreaver.boss.stagger",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/stagger",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.hurt": {
+  "subtitle": "subtitles.voidreaver.boss.hurt",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/hurt_1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/hurt_2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "voidreaver:boss/hurt_3",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.breath": {
+  "subtitle": "subtitles.voidreaver.boss.breath",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/breath",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "boss.step": {
+  "subtitle": "subtitles.voidreaver.boss.step",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/step_1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "voidreaver:boss/step_2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "voidreaver:boss/step_3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "boss.awaken": {
+  "subtitle": "subtitles.voidreaver.boss.awaken",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/awaken",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.roar": {
+  "subtitle": "subtitles.voidreaver.boss.roar",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/roar",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.last_breath": {
+  "subtitle": "subtitles.voidreaver.boss.last_breath",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/last_breath",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.death": {
+  "subtitle": "subtitles.voidreaver.boss.death",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/death",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.barrier": {
+  "subtitle": "subtitles.voidreaver.boss.barrier",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/barrier",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "boss.dash": {
+  "subtitle": "subtitles.voidreaver.boss.dash",
+  "sounds": [
+   {
+    "name": "voidreaver:boss/dash",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "music.phase_1": {
+  "sounds": [
+   {
+    "name": "voidreaver:music/phase_1",
+    "stream": true
+   }
+  ]
+ },
+ "music.phase_2": {
+  "sounds": [
+   {
+    "name": "voidreaver:music/phase_2",
+    "stream": true
+   }
+  ]
+ },
+ "music.phase_3": {
+  "sounds": [
+   {
+    "name": "voidreaver:music/phase_3",
+    "stream": true
+   }
+  ]
+ },
+ "music.phase_4": {
+  "sounds": [
+   {
+    "name": "voidreaver:music/phase_4",
+    "stream": true
+   }
+  ]
+ }
+}
