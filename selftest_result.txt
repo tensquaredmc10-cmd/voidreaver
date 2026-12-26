@@ -1,0 +1,217 @@
+== summon
+  floor Block{minecraft:grass_block}, air true
+  ok   the item summons one boss
+  ok   the item is used up
+  ok   1000 health
+  ok   20 armor
+  ok   full knockback resistance
+  ok   the barrier appears
+  ok   the recipe loads
+  ok   the barrier keeps the player in
+  ok   the entrance ends and the fight starts
+== attacks
+  three_cut          first hit on tick 12 (windup 12), 3.0 hearts
+  ok   three_cut hits a player who stands still
+  ok   three_cut lands on its listed tick
+  ok   three_cut is dodged with its counter
+  headsman_chain     first hit on tick 12 (windup 12), 3.0 hearts
+  ok   headsman_chain hits a player who stands still
+  ok   headsman_chain lands on its listed tick
+  ok   headsman_chain is dodged with its counter
+  false_swing        first hit on tick 22 (windup 22), 3.0 hearts
+  ok   false_swing hits a player who stands still
+  ok   false_swing lands on its listed tick
+  ok   false_swing is dodged with its counter
+  dash_slash         first hit on tick 14 (windup 14), 4.0 hearts
+  ok   dash_slash hits a player who stands still
+  ok   dash_slash lands on its listed tick
+  ok   dash_slash is dodged with its counter
+  grab               first hit on tick 31 (windup 16), 5.0 hearts
+  ok   grab hits a player who stands still
+  ok   grab is dodged with its counter
+  vanish_strike      first hit on tick 47 (windup 14), 5.0 hearts
+  ok   vanish_strike hits a player who stands still
+  ok   vanish_strike is dodged with its counter
+  low_reap           first hit on tick 13 (windup 13), 4.0 hearts
+  ok   low_reap hits a player who stands still
+  ok   low_reap lands on its listed tick
+  ok   low_reap is dodged with its counter
+  fast_chain         first hit on tick 10 (windup 10), 3.0 hearts
+  ok   fast_chain hits a player who stands still
+  ok   fast_chain lands on its listed tick
+  ok   fast_chain is dodged with its counter
+  marked_execution   first hit on tick 40 (windup 40), lethal
+  ok   marked_execution kills through full Protection IV netherite
+  ok   marked_execution lands on its listed tick
+  ok   marked_execution is dodged with its counter
+  final_verdict      first hit on tick 28 (windup 28), lethal
+  ok   final_verdict kills through full Protection IV netherite
+  ok   final_verdict lands on its listed tick
+  ok   final_verdict is dodged with its counter
+  chain_pull         first hit on tick 14 (windup 14), 2.0 hearts
+  ok   chain_pull hits a player who stands still
+  ok   chain_pull lands on its listed tick
+  ok   chain_pull is dodged with its counter
+  guard_breaker      first hit on tick 15 (windup 15), 3.0 hearts
+  ok   guard_breaker hits a player who stands still
+  ok   guard_breaker lands on its listed tick
+  ok   guard_breaker is dodged with its counter
+  pillar_cleave      first hit on tick 16 (windup 16), 4.0 hearts
+  ok   pillar_cleave hits a player who stands still
+  ok   pillar_cleave lands on its listed tick
+  ok   pillar_cleave is dodged with its counter
+== specials
+  returning_blades: standing still 2 hits, countering 0
+  ok   returning_blades hits a player who stands still
+  ok   returning_blades can be avoided completely
+  snap_throw: standing still 4 hits, countering 0
+  ok   snap_throw hits a player who stands still
+  ok   snap_throw can be avoided completely
+  shadow_clones: standing still 6 hits, countering 0
+  ok   shadow_clones hits a player who stands still
+  ok   shadow_clones can be avoided completely
+  arena_shockwave: standing still 2 hits, countering 0
+  ok   arena_shockwave hits a player who stands still
+  ok   arena_shockwave can be avoided completely
+  shadow_zones: standing still 4 hits, countering 0
+  ok   shadow_zones hits a player who stands still
+  ok   shadow_zones can be avoided completely
+  ok   the parry stance reflects a careless hit
+  ok   a shield blocks a normal cut
+  ok   Guard Breaker disables the shield
+  ok   three good hits break Marked Execution
+  ok   a totem saves you from the execution
+== damage rules
+  ok   a 5000-damage hit is capped at 40 (took 40.0)
+  ok   a mace smash is capped at 40
+  same raw damage: sword 24.0, explosion 4.799988
+  ok   explosions do at least 80% less
+  ok   immune to fall
+  ok   immune to drown
+  ok   immune to inWall
+  ok   immune to lava
+  ok   immune to cactus
+  ok   immune to freeze
+  arrows: 12.0, 12.0, 0.0
+  ok   projectiles do half damage
+  ok   the third quick shot is deflected
+  Sharpness V crit does about 7.5 damage
+== traps
+  ok   breaks out of an obsidian and cobweb box
+  ok   cannot be put in a boat
+== punishers
+  ok   answers pillaring with Pillar Cleave [THREE_CUT, GRAB, PILLAR_CLEAVE]
+  ok   the pillar is cut down
+  ok   answers eating with Snap Throw [PARRY_STANCE, SNAP_THROW]
+  ok   answers constant shielding with Guard Breaker [HEADSMAN_CHAIN, FALSE_SWING, GUARD_BREAKER]
+  ok   answers running with Chain Pull [DASH_SLASH, GRAB, CHAIN_PULL]
+  ok   answers the fourth mace dive with Rising Uppercut [RISING_UPPERCUT]
+== reset and relog
+  ok   relogging within 5 seconds keeps the fight and the damage
+  ok   leaving for longer resets it to full health
+  ok   the barrier is removed
+  ok   it starts again when someone comes close
+  ok   killing every player resets it
+== multiplayer
+  ok   three players: 2200 real health (2200.0)
+  ok   the cap is still 40 real damage
+  ok   it switches between all three players [Gamma, Alpha, Beta]
+  ok   one death does not end the fight
+  ok   health does not shrink when someone dies
+== save and load
+  ok   after a server restart it waits at full health
+== phases, death, loot
+  ok   phase 2 starts at 700 health
+  ok   invulnerable during the change
+  ok   phase 3 starts at 400 health
+  ok   invulnerable during the change
+  ok   phase 4 starts at 100 health
+  ok   invulnerable during the change
+  ok   Last Breath heals it to 25% (250.0)
+  ok   it dies for good the second time
+  ok   the body disappears after the death scene
+  ok   drops one Executioner's Blade [voidreaver:executioners_blade, voidreaver:executioners_trophy]
+  advancement executioner_slain: true
+  ok   the win advancement is granted
+  ok   the hidden no-hit advancement is granted (hits taken 0)
+  advancement flawless: true
+  ok   advancements load
+== blade
+  attack damage 8.0, speed 1.5999999046325684
+  ok   8 damage from the front, 10 from behind (8.0, 10.0)
+  dash distance 3.8 blocks
+  ok   the dash goes on cooldown
+== nightmare
+  ok   1400 real health (1400.0)
+  ok   damage cap 30 (30.000024414062636)
+  ok   three_cut with random delays is still dodgeable (6 tries, hit 0x)
+  ok   headsman_chain with random delays is still dodgeable (6 tries, hit 0x)
+  ok   false_swing with random delays is still dodgeable (6 tries, hit 0x)
+  ok   dash_slash with random delays is still dodgeable (6 tries, hit 0x)
+  ok   grab with random delays is still dodgeable (6 tries, hit 0x)
+  ok   fast_chain with random delays is still dodgeable (6 tries, hit 0x)
+  ok   guard_breaker with random delays is still dodgeable (6 tries, hit 0x)
+  ok   hits 40% harder (4.2000003 hearts)
+  ok   healing is halved after a hit
+  ok   Last Breath heals to 40%
+  ok   drops Deicide [voidreaver:executioners_blade, voidreaver:executioners_trophy, voidreaver:deicide]
+== deicide
+  attack damage 9.0, breaks: false
+  ok   double damage to mobs (18.0)
+  ok   charged hits fill 5 souls (5)
+  ok   the victim gets 1.5 seconds of warning
+  ok   Final Verdict takes 4 hearts from a netherite player (4.0 hearts)
+  ok   45 s cooldown
+  ok   hitting the wielder breaks the verdict
+  ok   refuses one death
+  ok   a player can still kill you
+== awakening
+  ok   needs a full charge
+  ok   20 charged hits fill it (20)
+  ok   it starts
+  ok   flight and wings
+  ok   one golden slash cuts everything in line for 24 (24.0, 24.0)
+  ok   the same slash is mild on a netherite player (0.38016033 hearts)
+  ok   Judgement gives a second of warning
+  ok   Judgement hits for 40 per blade (120.0)
+  ok   the Finisher hits for 300 (300.0)
+  ok   and takes 4 hearts from a player (4.0)
+  ok   and splits the ground (33 of 33 blocks)
+  ok   then the form ends: no flight, weak and slow
+  ok   10 minutes of cooldown
+  ok   ready again after the cooldown
+  ok   it lasts 12 seconds
+  ok   and not longer
+  ok   dying ends it
+== full fight
+  attempt 1
+  6 min 36 s, boss at 0 health in phase 4, bot was hit 29 times {ARENA_SHOCKWAVE=2, FALSE_SWING=1, FAST_CHAIN=9, HEADSMAN_CHAIN=4, LOW_REAP=2, RETURNING_BLADES=2, THREE_CUT=7, VANISH_STRIKE=1, null=1}
+  moves used: {THREE_CUT=18, HEADSMAN_CHAIN=13, FALSE_SWING=13, DASH_SLASH=1, GRAB=8, PARRY_STANCE=10, VANISH_STRIKE=10, RETURNING_BLADES=2, SHADOW_CLONES=6, LOW_REAP=13, FAST_CHAIN=19, ARENA_SHOCKWAVE=8, SHADOW_ZONES=5, MARKED_EXECUTION=4, FINAL_VERDICT=4}
+  damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+  ok   the arena floor is intact after the fight (0 holes)
+  ok   never the same attack three times in a row (longest 2)
+  ok   varied moves (15)
+  ok   a player who reads the cues can beat it
+== nightmare fight
+  the bot died in phase 2 after 417 s to MARKED_EXECUTION
+  6 min 57 s, boss at 629 health in phase 2, bot was hit 33 times {ARENA_SHOCKWAVE=2, FALSE_SWING=1, FAST_CHAIN=8, HEADSMAN_CHAIN=13, RETURNING_BLADES=1, THREE_CUT=8}
+  moves used: {THREE_CUT=20, HEADSMAN_CHAIN=16, FALSE_SWING=14, DASH_SLASH=5, GRAB=8, PARRY_STANCE=12, VANISH_STRIKE=19, RETURNING_BLADES=3, SHADOW_CLONES=8, LOW_REAP=17, FAST_CHAIN=12, ARENA_SHOCKWAVE=8, SHADOW_ZONES=3, MARKED_EXECUTION=4}
+  damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+  ok   the arena floor is intact after the fight (0 holes)
+  ok   never the same attack three times in a row (longest 2)
+  ok   varied moves (14)
+  the bot died in phase 3 after 450 s to GRAB
+  7 min 30 s, boss at 560 health in phase 3, bot was hit 40 times {ARENA_SHOCKWAVE=4, DASH_SLASH=1, FALSE_SWING=1, FAST_CHAIN=9, GRAB=1, HEADSMAN_CHAIN=14, RETURNING_BLADES=5, THREE_CUT=4, null=1}
+  moves used: {THREE_CUT=21, HEADSMAN_CHAIN=17, FALSE_SWING=15, DASH_SLASH=6, GRAB=16, PARRY_STANCE=9, VANISH_STRIKE=18, RETURNING_BLADES=6, SHADOW_CLONES=14, LOW_REAP=17, FAST_CHAIN=13, ARENA_SHOCKWAVE=10, SHADOW_ZONES=7, MARKED_EXECUTION=5}
+  damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+  ok   the arena floor is intact after the fight (0 holes)
+  ok   never the same attack three times in a row (longest 1)
+  ok   varied moves (14)
+  the bot died in phase 3 after 538 s to RETURNING_BLADES
+  8 min 58 s, boss at 488 health in phase 3, bot was hit 42 times {ARENA_SHOCKWAVE=2, DASH_SLASH=1, FALSE_SWING=1, FAST_CHAIN=12, GRAB=2, HEADSMAN_CHAIN=8, RETURNING_BLADES=5, THREE_CUT=10, null=1}
+  moves used: {THREE_CUT=28, HEADSMAN_CHAIN=21, FALSE_SWING=20, DASH_SLASH=2, GRAB=14, PARRY_STANCE=13, VANISH_STRIKE=18, RETURNING_BLADES=6, SHADOW_CLONES=13, LOW_REAP=19, FAST_CHAIN=18, ARENA_SHOCKWAVE=12, SHADOW_ZONES=8, MARKED_EXECUTION=8, FINAL_VERDICT=2}
+  damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+  ok   the arena floor is intact after the fight (0 holes)
+  ok   never the same attack three times in a row (longest 2)
+  ok   varied moves (15)
+RESULT=OK

@@ -1,0 +1,417 @@
+Calculating task graph as no cached configuration is available for tasks: runSelftestServer
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :generateModMetadata UP-TO-DATE
+> Task :processSelftestResources UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileSelftestJava UP-TO-DATE
+> Task :selftestClasses UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 127 artifacts from /home/runner/work/voidreaver/voidreaver/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 29
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/8506eefcca7fa2cb44c4b5cb34f9ddb32611df6a/29.json
+
+> Task :prepareSelftestServerRun
+
+> Task :runSelftestServer
+2026-12-26T17:30:54.518292721Z main WARN Advanced terminal features are not available in this environment
+[17:30:54] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 112ms
+[17:30:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.36 (DEDICATED_SERVER in DEV)
+[17:30:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/voidreaver/voidreaver/run/selftest
+[17:30:54] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 91) in 28ms
+[17:30:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[17:30:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[17:30:54] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.36/dbd0e11d545443f602addede111c39d9639708f9/earlydisplay-10.0.36.jar
+[17:30:54] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[17:30:54] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[17:30:54] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates voidreaver_selftest%%/home/runner/work/voidreaver/voidreaver/build/classes/java/selftest:voidreaver_selftest%%/home/runner/work/voidreaver/voidreaver/build/resources/selftest:voidreaver%%/home/runner/work/voidreaver/voidreaver/build/classes/java/main:voidreaver%%/home/runner/work/voidreaver/voidreaver/build/resources/main from env
+[17:30:55] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[17:30:55] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		GeckoLib 5 5.4.7 (geckolib)
+		Minecraft 1.21.11 (minecraft)
+		NeoForge 21.11.48 (neoforge)
+		VoidReaver 1.2.0 (voidreaver)
+		VoidReaver self-test 1.0.0 (voidreaver_selftest)
+[17:30:55] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[17:30:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[17:30:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/work/voidreaver/voidreaver/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[17:30:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - geckolib (jar(/home/runner/.gradle/caches/modules-2/files-2.1/software.bernie.geckolib/geckolib-neoforge-1.21.11/5.4.7/43516f7a8b127eb83c3f842701f4a8806e898afd/geckolib-neoforge-1.21.11-5.4.7.jar))
+ - minecraft (composite(filtered(jar(/home/runner/work/voidreaver/voidreaver/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar)), filtered(jar(/home/runner/work/voidreaver/voidreaver/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - mixinextras.neoforge (jar(/home/runner/work/voidreaver/voidreaver/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar))
+ - neoforge (composite(filtered(jar(/home/runner/work/voidreaver/voidreaver/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - voidreaver (composite(folder(/home/runner/work/voidreaver/voidreaver/build/classes/java/main), folder(/home/runner/work/voidreaver/voidreaver/build/resources/main)))
+ - voidreaver_selftest (composite(folder(/home/runner/work/voidreaver/voidreaver/build/classes/java/selftest), folder(/home/runner/work/voidreaver/voidreaver/build/resources/selftest)))
+[17:30:55] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 38ms
+[17:30:55] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[17:30:56] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:31:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [waypoint, modify, waypoint, color, reset] and [waypoint, modify, waypoint, color, color] with inputs: [reset]
+[17:31:03] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.11.48, for MC 1.21.11
+[17:31:04] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[17:31:05] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[17:31:05] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[17:31:06] [main/INFO] [minecraft/RecipeManager]: Loaded 1471 recipes
+[17:31:06] [main/INFO] [minecraft/AdvancementTree]: Loaded 1588 advancements
+[17:31:06] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[17:31:06] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.11
+[17:31:06] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[17:31:06] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[17:31:06] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[17:31:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[17:31:07] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:31:07] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[17:31:07] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:31:07] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[17:31:07] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[17:31:07] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[17:31:07] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[17:31:07] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[17:31:07] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 449 ms
+[17:31:07] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.634s)! For help, type "help"
+[17:31:07] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[17:31:07] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule spawn_mobs is now set to: false
+[17:31:07] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule spawn_monsters is now set to: false
+[17:31:07] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[17:31:07] [Server thread/INFO] [voidreaver/]: [selftest] == summon
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   floor Block{minecraft:grass_block}, air true
+[17:31:08] [Server thread/INFO] [minecraft/PlayerList]: Summoner[embedded] logged in with entity id 1 at (0.0, 0.0, 0.0)
+[17:31:08] [Server thread/INFO] [minecraft/MinecraftServer]: Summoner joined the game
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the item summons one boss
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the item is used up
+[17:31:08] [Server thread/INFO] [minecraft/MinecraftServer]: Summoner has completed the challenge [Cover Me in Debris]
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   1000 health
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   20 armor
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   full knockback resistance
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the barrier appears
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the recipe loads
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the barrier keeps the player in
+[17:31:08] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the entrance ends and the fight starts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest] == attacks
+[17:31:09] [Server thread/INFO] [minecraft/PlayerList]: Dummy[embedded] logged in with entity id 4 at (0.0, 0.0, 0.0)
+[17:31:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy joined the game
+[17:31:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy has completed the challenge [Cover Me in Debris]
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   three_cut          first hit on tick 12 (windup 12), 3.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three_cut hits a player who stands still
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three_cut lands on its listed tick
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three_cut is dodged with its counter
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   headsman_chain     first hit on tick 12 (windup 12), 3.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   headsman_chain hits a player who stands still
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   headsman_chain lands on its listed tick
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   headsman_chain is dodged with its counter
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   false_swing        first hit on tick 22 (windup 22), 3.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   false_swing hits a player who stands still
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   false_swing lands on its listed tick
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   false_swing is dodged with its counter
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   dash_slash         first hit on tick 14 (windup 14), 4.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   dash_slash hits a player who stands still
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   dash_slash lands on its listed tick
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   dash_slash is dodged with its counter
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   grab               first hit on tick 31 (windup 16), 5.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   grab hits a player who stands still
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   grab is dodged with its counter
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   vanish_strike      first hit on tick 47 (windup 14), 5.0 hearts
+[17:31:09] [Server thread/INFO] [voidreaver/]: [selftest]   ok   vanish_strike hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   vanish_strike is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   low_reap           first hit on tick 13 (windup 13), 4.0 hearts
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   low_reap hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   low_reap lands on its listed tick
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   low_reap is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   fast_chain         first hit on tick 10 (windup 10), 3.0 hearts
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   fast_chain hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   fast_chain lands on its listed tick
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   fast_chain is dodged with its counter
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy was executed by The Last Executioner
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   marked_execution   first hit on tick 40 (windup 40), lethal
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   marked_execution kills through full Protection IV netherite
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   marked_execution lands on its listed tick
+[17:31:10] [Server thread/INFO] [minecraft/PlayerList]: Dummy13[embedded] logged in with entity id 21 at (0.0, 0.0, 0.0)
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy13 joined the game
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy13 has completed the challenge [Cover Me in Debris]
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   marked_execution is dodged with its counter
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy13 was executed by The Last Executioner
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   final_verdict      first hit on tick 28 (windup 28), lethal
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   final_verdict kills through full Protection IV netherite
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   final_verdict lands on its listed tick
+[17:31:10] [Server thread/INFO] [minecraft/PlayerList]: Dummy14[embedded] logged in with entity id 39 at (0.0, 0.0, 0.0)
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy14 joined the game
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dummy14 has completed the challenge [Cover Me in Debris]
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   final_verdict is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   chain_pull         first hit on tick 14 (windup 14), 2.0 hearts
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   chain_pull hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   chain_pull lands on its listed tick
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   chain_pull is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   guard_breaker      first hit on tick 15 (windup 15), 3.0 hearts
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   guard_breaker hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   guard_breaker lands on its listed tick
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   guard_breaker is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   pillar_cleave      first hit on tick 16 (windup 16), 4.0 hearts
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   pillar_cleave hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   pillar_cleave lands on its listed tick
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   pillar_cleave is dodged with its counter
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest] == specials
+[17:31:10] [Server thread/INFO] [minecraft/PlayerList]: Runner[embedded] logged in with entity id 47 at (0.0, 0.0, 0.0)
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Runner joined the game
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Runner has completed the challenge [Cover Me in Debris]
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   returning_blades: standing still 2 hits, countering 0
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   returning_blades hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   returning_blades can be avoided completely
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   snap_throw: standing still 4 hits, countering 0
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   snap_throw hits a player who stands still
+[17:31:10] [Server thread/INFO] [voidreaver/]: [selftest]   ok   snap_throw can be avoided completely
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   shadow_clones: standing still 6 hits, countering 0
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   shadow_clones hits a player who stands still
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   shadow_clones can be avoided completely
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   arena_shockwave: standing still 2 hits, countering 0
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   arena_shockwave hits a player who stands still
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   arena_shockwave can be avoided completely
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   shadow_zones: standing still 4 hits, countering 0
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   shadow_zones hits a player who stands still
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   shadow_zones can be avoided completely
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the parry stance reflects a careless hit
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a shield blocks a normal cut
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Guard Breaker disables the shield
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three good hits break Marked Execution
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Runner has reached the goal [Postmortal]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a totem saves you from the execution
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest] == damage rules
+[17:31:11] [Server thread/INFO] [minecraft/PlayerList]: Hitter[embedded] logged in with entity id 92 at (0.0, 0.0, 0.0)
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Hitter joined the game
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Hitter has completed the challenge [Cover Me in Debris]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a 5000-damage hit is capped at 40 (took 40.0)
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a mace smash is capped at 40
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   same raw damage: sword 24.0, explosion 4.799988
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   explosions do at least 80% less
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to fall
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to drown
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to inWall
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to lava
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to cactus
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   immune to freeze
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Hitter has made the advancement [Take Aim]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   arrows: 12.0, 12.0, 0.0
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   projectiles do half damage
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the third quick shot is deflected
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   Sharpness V crit does about 7.5 damage
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest] == traps
+[17:31:11] [Server thread/INFO] [minecraft/PlayerList]: Trapper[embedded] logged in with entity id 96 at (0.0, 0.0, 0.0)
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Trapper joined the game
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Trapper has completed the challenge [Cover Me in Debris]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   breaks out of an obsidian and cobweb box
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   cannot be put in a boat
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest] == punishers
+[17:31:11] [Server thread/INFO] [minecraft/PlayerList]: Cheater[embedded] logged in with entity id 137 at (0.0, 0.0, 0.0)
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Cheater joined the game
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Cheater has completed the challenge [Cover Me in Debris]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   answers pillaring with Pillar Cleave [THREE_CUT, GRAB, PILLAR_CLEAVE]
+[17:31:11] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the pillar is cut down
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   answers eating with Snap Throw [PARRY_STANCE, SNAP_THROW]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   answers constant shielding with Guard Breaker [HEADSMAN_CHAIN, FALSE_SWING, GUARD_BREAKER]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   answers running with Chain Pull [DASH_SLASH, GRAB, CHAIN_PULL]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   answers the fourth mace dive with Rising Uppercut [RISING_UPPERCUT]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest] == reset and relog
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Relogger[embedded] logged in with entity id 146 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Relogger joined the game
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Relogger has completed the challenge [Cover Me in Debris]
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Relogger[embedded] logged in with entity id 149 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Relogger joined the game
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   relogging within 5 seconds keeps the fight and the damage
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   leaving for longer resets it to full health
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the barrier is removed
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Returner[embedded] logged in with entity id 150 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Returner joined the game
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Returner has completed the challenge [Cover Me in Debris]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   it starts again when someone comes close
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Returner was killed
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   killing every player resets it
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest] == multiplayer
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Alpha[embedded] logged in with entity id 162 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Alpha joined the game
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Beta[embedded] logged in with entity id 163 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Beta joined the game
+[17:31:12] [Server thread/INFO] [minecraft/PlayerList]: Gamma[embedded] logged in with entity id 164 at (0.0, 0.0, 0.0)
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Gamma joined the game
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Alpha has completed the challenge [Cover Me in Debris]
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Beta has completed the challenge [Cover Me in Debris]
+[17:31:12] [Server thread/INFO] [minecraft/MinecraftServer]: Gamma has completed the challenge [Cover Me in Debris]
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three players: 2200 real health (2200.0)
+[17:31:12] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the cap is still 40 real damage
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   it switches between all three players [Gamma, Alpha, Beta]
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Alpha was killed
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   one death does not end the fight
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   health does not shrink when someone dies
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest] == save and load
+[17:31:13] [Server thread/INFO] [minecraft/PlayerList]: Saver[embedded] logged in with entity id 177 at (0.0, 0.0, 0.0)
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saver joined the game
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saver has completed the challenge [Cover Me in Debris]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   after a server restart it waits at full health
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest] == phases, death, loot
+[17:31:13] [Server thread/INFO] [minecraft/PlayerList]: Slayer[embedded] logged in with entity id 181 at (0.0, 0.0, 0.0)
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Slayer joined the game
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Slayer has completed the challenge [Cover Me in Debris]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   phase 2 starts at 700 health
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   invulnerable during the change
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   phase 3 starts at 400 health
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   invulnerable during the change
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   phase 4 starts at 100 health
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   invulnerable during the change
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Last Breath heals it to 25% (250.0)
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Slayer has completed the challenge [Last Rites]
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Slayer has completed the challenge [Untouchable]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   it dies for good the second time
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the body disappears after the death scene
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   drops one Executioner's Blade [voidreaver:executioners_blade, voidreaver:executioners_trophy]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   advancement executioner_slain: true
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the win advancement is granted
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the hidden no-hit advancement is granted (hits taken 0)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   advancement flawless: true
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   advancements load
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest] == blade
+[17:31:13] [Server thread/INFO] [minecraft/PlayerList]: Assassin[embedded] logged in with entity id 193 at (0.0, 0.0, 0.0)
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Assassin joined the game
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Assassin has completed the challenge [Cover Me in Debris]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   attack damage 8.0, speed 1.5999999046325684
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   8 damage from the front, 10 from behind (8.0, 10.0)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   dash distance 3.8 blocks
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the dash goes on cooldown
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest] == nightmare
+[17:31:13] [Server thread/INFO] [minecraft/PlayerList]: Nightmare[embedded] logged in with entity id 195 at (0.0, 0.0, 0.0)
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Nightmare joined the game
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Nightmare has completed the challenge [Cover Me in Debris]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   1400 real health (1400.0)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   damage cap 30 (30.000024414062636)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   three_cut with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   headsman_chain with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   false_swing with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   dash_slash with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   grab with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   fast_chain with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   guard_breaker with random delays is still dodgeable (6 tries, hit 0x)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   hits 40% harder (4.2000003 hearts)
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   healing is halved after a hit
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Last Breath heals to 40%
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Nightmare has completed the challenge [Last Rites]
+[17:31:13] [Server thread/INFO] [minecraft/MinecraftServer]: Nightmare has completed the challenge [Deicide]
+[17:31:13] [Server thread/INFO] [voidreaver/]: [selftest]   ok   drops Deicide [voidreaver:executioners_blade, voidreaver:executioners_trophy, voidreaver:deicide]
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest] == deicide
+[17:31:14] [Server thread/INFO] [minecraft/PlayerList]: God[embedded] logged in with entity id 206 at (0.0, 0.0, 0.0)
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: God joined the game
+[17:31:14] [Server thread/INFO] [minecraft/PlayerList]: Mortal[embedded] logged in with entity id 207 at (0.0, 0.0, 0.0)
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Mortal joined the game
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: God has completed the challenge [Cover Me in Debris]
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Mortal has completed the challenge [Cover Me in Debris]
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   attack damage 9.0, breaks: false
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   double damage to mobs (18.0)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   charged hits fill 5 souls (5)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the victim gets 1.5 seconds of warning
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Final Verdict takes 4 hearts from a netherite player (4.0 hearts)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   45 s cooldown
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   hitting the wielder breaks the verdict
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   refuses one death
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: God was slain by Mortal
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a player can still kill you
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest] == awakening
+[17:31:14] [Server thread/INFO] [minecraft/PlayerList]: Awakened[embedded] logged in with entity id 219 at (0.0, 0.0, 0.0)
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Awakened joined the game
+[17:31:14] [Server thread/INFO] [minecraft/PlayerList]: Witness[embedded] logged in with entity id 220 at (0.0, 0.0, 0.0)
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Witness joined the game
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Awakened has completed the challenge [Cover Me in Debris]
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Witness has completed the challenge [Cover Me in Debris]
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   needs a full charge
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   20 charged hits fill it (20)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   it starts
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   flight and wings
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   one golden slash cuts everything in line for 24 (24.0, 24.0)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the same slash is mild on a netherite player (0.38016033 hearts)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Judgement gives a second of warning
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   Judgement hits for 40 per blade (120.0)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the Finisher hits for 300 (300.0)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   and takes 4 hearts from a player (4.0)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   and splits the ground (33 of 33 blocks)
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   then the form ends: no flight, weak and slow
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   10 minutes of cooldown
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   ready again after the cooldown
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   it lasts 12 seconds
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   and not longer
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Awakened was killed
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   ok   dying ends it
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest] == full fight
+[17:31:14] [Server thread/INFO] [voidreaver/]: [selftest]   attempt 1
+[17:31:14] [Server thread/INFO] [minecraft/PlayerList]: Champion1[embedded] logged in with entity id 256 at (0.0, 0.0, 0.0)
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Champion1 joined the game
+[17:31:14] [Server thread/INFO] [minecraft/MinecraftServer]: Champion1 has completed the challenge [Cover Me in Debris]
+[17:31:16] [Server thread/INFO] [minecraft/MinecraftServer]: Champion1 has completed the challenge [Last Rites]
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   6 min 36 s, boss at 0 health in phase 4, bot was hit 29 times {ARENA_SHOCKWAVE=2, FALSE_SWING=1, FAST_CHAIN=9, HEADSMAN_CHAIN=4, LOW_REAP=2, RETURNING_BLADES=2, THREE_CUT=7, VANISH_STRIKE=1, null=1}
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   moves used: {THREE_CUT=18, HEADSMAN_CHAIN=13, FALSE_SWING=13, DASH_SLASH=1, GRAB=8, PARRY_STANCE=10, VANISH_STRIKE=10, RETURNING_BLADES=2, SHADOW_CLONES=6, LOW_REAP=13, FAST_CHAIN=19, ARENA_SHOCKWAVE=8, SHADOW_ZONES=5, MARKED_EXECUTION=4, FINAL_VERDICT=4}
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the arena floor is intact after the fight (0 holes)
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   ok   never the same attack three times in a row (longest 2)
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   ok   varied moves (15)
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest]   ok   a player who reads the cues can beat it
+[17:31:16] [Server thread/INFO] [voidreaver/]: [selftest] == nightmare fight
+[17:31:16] [Server thread/INFO] [minecraft/PlayerList]: Champion11[embedded] logged in with entity id 382 at (0.0, 0.0, 0.0)
+[17:31:16] [Server thread/INFO] [minecraft/MinecraftServer]: Champion11 joined the game
+[17:31:16] [Server thread/INFO] [minecraft/MinecraftServer]: Champion11 has completed the challenge [Cover Me in Debris]
+[17:31:17] [Server thread/INFO] [minecraft/MinecraftServer]: Champion11 was executed by The Last Executioner
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   the bot died in phase 2 after 417 s to MARKED_EXECUTION
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   6 min 57 s, boss at 629 health in phase 2, bot was hit 33 times {ARENA_SHOCKWAVE=2, FALSE_SWING=1, FAST_CHAIN=8, HEADSMAN_CHAIN=13, RETURNING_BLADES=1, THREE_CUT=8}
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   moves used: {THREE_CUT=20, HEADSMAN_CHAIN=16, FALSE_SWING=14, DASH_SLASH=5, GRAB=8, PARRY_STANCE=12, VANISH_STRIKE=19, RETURNING_BLADES=3, SHADOW_CLONES=8, LOW_REAP=17, FAST_CHAIN=12, ARENA_SHOCKWAVE=8, SHADOW_ZONES=3, MARKED_EXECUTION=4}
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the arena floor is intact after the fight (0 holes)
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   ok   never the same attack three times in a row (longest 2)
+[17:31:17] [Server thread/INFO] [voidreaver/]: [selftest]   ok   varied moves (14)
+[17:31:17] [Server thread/INFO] [minecraft/PlayerList]: Champion12[embedded] logged in with entity id 494 at (0.0, 0.0, 0.0)
+[17:31:17] [Server thread/INFO] [minecraft/MinecraftServer]: Champion12 joined the game
+[17:31:17] [Server thread/INFO] [minecraft/MinecraftServer]: Champion12 has completed the challenge [Cover Me in Debris]
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Champion12 could not block The Last Executioner
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   the bot died in phase 3 after 450 s to GRAB
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   7 min 30 s, boss at 560 health in phase 3, bot was hit 40 times {ARENA_SHOCKWAVE=4, DASH_SLASH=1, FALSE_SWING=1, FAST_CHAIN=9, GRAB=1, HEADSMAN_CHAIN=14, RETURNING_BLADES=5, THREE_CUT=4, null=1}
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   moves used: {THREE_CUT=21, HEADSMAN_CHAIN=17, FALSE_SWING=15, DASH_SLASH=6, GRAB=16, PARRY_STANCE=9, VANISH_STRIKE=18, RETURNING_BLADES=6, SHADOW_CLONES=14, LOW_REAP=17, FAST_CHAIN=13, ARENA_SHOCKWAVE=10, SHADOW_ZONES=7, MARKED_EXECUTION=5}
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the arena floor is intact after the fight (0 holes)
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   ok   never the same attack three times in a row (longest 1)
+[17:31:18] [Server thread/INFO] [voidreaver/]: [selftest]   ok   varied moves (14)
+[17:31:18] [Server thread/INFO] [minecraft/PlayerList]: Champion13[embedded] logged in with entity id 684 at (0.0, 0.0, 0.0)
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Champion13 joined the game
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Champion13 has completed the challenge [Cover Me in Debris]
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Champion13 was cut down by The Last Executioner
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   the bot died in phase 3 after 538 s to RETURNING_BLADES
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   8 min 58 s, boss at 488 health in phase 3, bot was hit 42 times {ARENA_SHOCKWAVE=2, DASH_SLASH=1, FALSE_SWING=1, FAST_CHAIN=12, GRAB=2, HEADSMAN_CHAIN=8, RETURNING_BLADES=5, THREE_CUT=10, null=1}
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   moves used: {THREE_CUT=28, HEADSMAN_CHAIN=21, FALSE_SWING=20, DASH_SLASH=2, GRAB=14, PARRY_STANCE=13, VANISH_STRIKE=18, RETURNING_BLADES=6, SHADOW_CLONES=13, LOW_REAP=19, FAST_CHAIN=18, ARENA_SHOCKWAVE=12, SHADOW_ZONES=8, MARKED_EXECUTION=8, FINAL_VERDICT=2}
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   damage to bots that was not from the boss: {fall=1, genericKill=3, player=3, voidreaver.verdict=2}
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   ok   the arena floor is intact after the fight (0 holes)
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   ok   never the same attack three times in a row (longest 2)
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest]   ok   varied moves (15)
+[17:31:19] [Server thread/INFO] [voidreaver/]: [selftest] RESULT=OK
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:31:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:31:20] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 58e08252
+[17:31:20] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798306252660.json
+
+BUILD SUCCESSFUL in 29s
+9 actionable tasks: 3 executed, 6 up-to-date
+Configuration cache entry stored.
