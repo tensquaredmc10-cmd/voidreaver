@@ -20,6 +20,7 @@ final class ClientShow {
     private static int t = -1, wait;
     private static ExecutionerEntity boss;
     private static boolean left, back, done;
+    private static int show2;
 
     static {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
@@ -76,6 +77,22 @@ final class ClientShow {
         if (t > 1400 && t < 5000 && !boss.fighting()) { VoidReaver.LOG.info("[selftest] boss reset while waiting"); t = 5000; }
         if (players.isEmpty()) return;
         if (t == 5100 || t == 9000 && !back) { boss.setHealth(1); boss.hurtServer(level, level.damageSources().playerAttack(players.getFirst()), 50); }
+        if (boss.isRemoved() && t > 5100 && show2 < 330) {                                         // then: the Awakening, seen by both
+            ServerPlayer god = players.getFirst(), eye = players.size() > 1 ? players.get(1) : null;
+            Vec3 c = Vec3.atBottomCenterOf(new BlockPos(8, -60, 8));
+            show2++;
+            if (show2 == 1) {
+                god.teleportTo(level, c.x, c.y, c.z, java.util.Set.of(), 0, 10, true);
+                if (eye != null) eye.teleportTo(level, c.x + 6, c.y, c.z + 9, java.util.Set.of(), 145, -8, true);
+                for (int i = 0; i < 5; i++) { var z = net.minecraft.world.entity.EntityType.WARDEN.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED); z.setNoAi(true); z.setPos(c.x - 4 + i * 2, c.y, c.z + 14); level.addFreshEntity(z); }
+                god.getMainHandItem().set(ModContent.WRATH.get(), 20);
+            }
+            if (show2 == 20) com.tensquared.voidreaver.item.Awakening.start(god);
+            if (show2 > 50 && show2 < 130 && show2 % 14 == 0) { god.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true); }
+            if (show2 == 140) com.tensquared.voidreaver.item.Awakening.judgement(god);
+            if (show2 == 215) com.tensquared.voidreaver.item.Awakening.finisher(god);
+            return;
+        }
         if (boss.isRemoved() && t > 5100) {
             done = true;
             VoidReaver.LOG.info("[selftest] CLIENT SHOW DONE clients={} relog={}", players.size(), back);

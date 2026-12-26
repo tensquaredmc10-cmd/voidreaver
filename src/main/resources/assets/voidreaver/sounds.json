@@ -409,6 +409,51 @@
    }
   ]
  },
+ "divine.awaken": {
+  "subtitle": "subtitles.voidreaver.divine.awaken",
+  "sounds": [
+   {
+    "name": "voidreaver:divine/awaken",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "divine.slash": {
+  "subtitle": "subtitles.voidreaver.divine.slash",
+  "sounds": [
+   {
+    "name": "voidreaver:divine/slash",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "divine.fall": {
+  "subtitle": "subtitles.voidreaver.divine.fall",
+  "sounds": [
+   {
+    "name": "voidreaver:divine/fall",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "divine.impact": {
+  "subtitle": "subtitles.voidreaver.divine.impact",
+  "sounds": [
+   {
+    "name": "voidreaver:divine/impact",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "divine.finisher": {
+  "subtitle": "subtitles.voidreaver.divine.finisher",
+  "sounds": [
+   {
+    "name": "voidreaver:divine/finisher",
+    "attenuation_distance": 64
+   }
+  ]
+ },
  "music.phase_1": {
   "sounds": [
    {

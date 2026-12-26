@@ -44,7 +44,7 @@ jobs:
           cp run/selftest/selftest_result.txt run/selftest/clients_result.txt *.log /tmp/res/ || true
           cp -r run/selftest/crash-reports run/clientOne/crash-reports /tmp/res/ 2>/dev/null || true
           for f in run/clientOne/screenshots/*.png; do convert "$f" -quality 80 /tmp/res/one/$(basename "$f" .png).jpg || true; done
-          for f in $(ls run/clientTwo/screenshots/*.png | awk 'NR%8==0'); do convert "$f" -quality 80 /tmp/res/two/$(basename "$f" .png).jpg || true; done
+          for f in $(ls run/clientTwo/screenshots/*.png | awk 'NR%8==0 || /awaken/'); do convert "$f" -quality 80 /tmp/res/two/$(basename "$f" .png).jpg || true; done
           cd /tmp/res && git init -q -b ci-results && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "results of ${{ github.sha }}"
           git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} ci-results
       - name: Verdict

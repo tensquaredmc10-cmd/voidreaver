@@ -28,6 +28,11 @@ public final class ClientEye {
         if (mc.level == null || mc.player == null) return;
         if (t % 200 == 0) VoidReaver.LOG.info("[selftest] client in world, fps {}", mc.getFps());
         for (var e : mc.level.entitiesForRendering())
+            if (e instanceof com.tensquared.voidreaver.entity.DivineEntity.Aura a) {
+                if (t % 7 == 0 && mc.screen == null) Screenshot.grab(mc.gameDirectory, String.format("awaken_%03d.png", a.tickCount), mc.getMainRenderTarget(), 1, c -> {});
+                return;
+            }
+        for (var e : mc.level.entitiesForRendering())
             if (e instanceof ExecutionerEntity b) {
                 if (t % 15 == 0 && n < 160 && mc.screen == null) {
                     n++;

@@ -60,7 +60,7 @@ class Model:
             c["uv"] = {}
             for f in c["f"]:
                 _, _, _, w, h, _ = face_frame(c, f)
-                items.append((max(1, math.ceil(h * D - 1e-6)), max(1, math.ceil(w * D - 1e-6)), ci, f))
+                items.append((max(1, math.ceil(h * c.get('d', D) - 1e-6)), max(1, math.ceil(w * c.get('d', D) - 1e-6)), ci, f))
         items.sort(key=lambda t: (-t[0], -t[1], t[2], t[3]))
         x = y = row = 0
         for h, w, ci, f in items:

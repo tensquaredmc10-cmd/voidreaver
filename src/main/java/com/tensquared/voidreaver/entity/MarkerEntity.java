@@ -13,7 +13,7 @@ import software.bernie.geckolib.animatable.manager.AnimatableManager;
 
 /** A drawing on the ground that shows exactly where an attack will hit. */
 public class MarkerEntity extends EffectEntity {
-    public static final int WARNING = 0, ZONE = 1, MARK = 2, WAVE = 3;
+    public static final int WARNING = 0, ZONE = 1, MARK = 2, WAVE = 3, GOLD = 4;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(MarkerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(MarkerEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> GROWTH = SynchedEntityData.defineId(MarkerEntity.class, EntityDataSerializers.FLOAT);
@@ -37,6 +37,18 @@ public class MarkerEntity extends EffectEntity {
         return m;
     }
 
+    /** A golden marker that belongs to no boss. */
+    public static void spawnFree(ServerLevel level, Vec3 at, double radius, double growth, int life) {
+        MarkerEntity m = ModContent.MARKER.get().create(level, EntitySpawnReason.TRIGGERED);
+        if (m == null) return;
+        m.setPos(at.x, at.y + 0.04, at.z);
+        m.entityData.set(KIND, GOLD);
+        m.entityData.set(RADIUS, (float) radius);
+        m.entityData.set(GROWTH, (float) growth);
+        m.life = life;
+        level.addFreshEntity(m);
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         b.define(KIND, WARNING);
@@ -56,7 +68,7 @@ public class MarkerEntity extends EffectEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide() && (++age >= life || boss(level(), owner) == null)) discard();
+        if (!level().isClientSide() && (++age >= life || owner >= 0 && boss(level(), owner) == null)) discard();
     }
 
     @Override

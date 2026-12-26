@@ -47,6 +47,13 @@ public final class ModContent {
     public static final DeferredHolder<EntityType<?>, EntityType<ArenaBarrierEntity>> ARENA_BARRIER = ENTITIES.registerEntityType("arena_barrier", ArenaBarrierEntity::new, MobCategory.MISC,
             b -> b.sized(0.5f, 0.5f).fireImmune().noSave().clientTrackingRange(10).updateInterval(20));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<DivineEntity.Aura>> DIVINE_AURA = ENTITIES.registerEntityType("divine_aura", DivineEntity.Aura::new, MobCategory.MISC,
+            b -> b.sized(0.6f, 1.8f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<DivineEntity.Slash>> GOLDEN_SLASH = ENTITIES.registerEntityType("golden_slash", DivineEntity.Slash::new, MobCategory.MISC,
+            b -> b.sized(1f, 0.4f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<DivineEntity.FallingBlade>> JUDGEMENT_BLADE = ENTITIES.registerEntityType("judgement_blade", DivineEntity.FallingBlade::new, MobCategory.MISC,
+            b -> b.sized(1f, 4f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
+
     // ---- items and blocks
     public static final DeferredBlock<TrophyBlock> TROPHY = BLOCKS.registerBlock("executioners_trophy", TrophyBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3f, 1200f).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(s -> 7).noOcclusion());
@@ -63,6 +70,13 @@ public final class ModContent {
     public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> SOULS = DATA.registerComponentType("souls",
             b -> b.persistent(com.mojang.serialization.Codec.intRange(0, 5)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
 
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> WRATH = DATA.registerComponentType("wrath",
+            b -> b.persistent(com.mojang.serialization.Codec.intRange(0, 20)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+    public static final DeferredRegister<net.neoforged.neoforge.attachment.AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, VoidReaver.MODID);
+    /** Game time at which this player may awaken again. Survives death and relogging. */
+    public static final DeferredHolder<net.neoforged.neoforge.attachment.AttachmentType<?>, net.neoforged.neoforge.attachment.AttachmentType<Long>> AWAKEN_READY = ATTACHMENTS.register("awaken_ready",
+            () -> net.neoforged.neoforge.attachment.AttachmentType.builder(() -> 0L).serialize(com.mojang.serialization.Codec.LONG.fieldOf("time")).copyOnDeath().build());
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.voidreaver")).icon(() -> new ItemStack(EXECUTIONERS_BLADE.get()))
             .displayItems((params, out) -> {
@@ -74,6 +88,7 @@ public final class ModContent {
 
     // ---- particles
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOID_EMBER = PARTICLES.register("void_ember", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> GOLD_EMBER = PARTICLES.register("gold_ember", () -> new SimpleParticleType(true));
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> BLADE_GLINT = PARTICLES.register("blade_glint", () -> new SimpleParticleType(true));
 
     // ---- sounds: one cue per attack, plus everything else
@@ -81,7 +96,8 @@ public final class ModContent {
     public static final DeferredHolder<SoundEvent, SoundEvent> SWING = boss("swing"), SWING_HEAVY = boss("swing_heavy"), HIT = boss("hit"), GLINT = boss("glint"), SLAM = boss("slam"),
             EXECUTE = boss("execute"), PARRIED = boss("parried"), DEFLECT = boss("deflect"), VANISH = boss("vanish"), CLONE_DEATH = boss("clone_death"), ZONE_BURST = boss("zone_burst"),
             CHAIN_HIT = boss("chain_hit"), STAGGER = boss("stagger"), HURT = boss("hurt"), BREATH = boss("breath"), STEP = boss("step"), AWAKEN = boss("awaken"), ROAR = boss("roar"),
-            LAST_BREATH = boss("last_breath"), DEATH = boss("death"), BARRIER = boss("barrier"), DASH = boss("dash");
+            LAST_BREATH = boss("last_breath"), DEATH = boss("death"), BARRIER = boss("barrier"), DASH = boss("dash"),
+            DIVINE_AWAKEN = sound("divine.awaken"), DIVINE_SLASH = sound("divine.slash"), DIVINE_FALL = sound("divine.fall"), DIVINE_IMPACT = sound("divine.impact"), DIVINE_FINISHER = sound("divine.finisher");
     public static final java.util.List<DeferredHolder<SoundEvent, SoundEvent>> MUSIC = java.util.List.of(sound("music.phase_1"), sound("music.phase_2"), sound("music.phase_3"), sound("music.phase_4"));
 
     static {
@@ -111,6 +127,9 @@ public final class ModContent {
 
     public static void register(IEventBus bus) {
         DATA.register(bus);
+        ATTACHMENTS.register(bus);
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Awakening.Press.TYPE, Awakening.Press.CODEC,
+                (m, ctx) -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer p) Awakening.start(p); }));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

@@ -63,7 +63,7 @@ public final class SelfTest {
         for (var t : List.<Map.Entry<String, Runnable>>of(
                 Map.entry("summon", this::summon), Map.entry("attacks", this::attacks), Map.entry("specials", this::specials), Map.entry("damage rules", this::damageRules),
                 Map.entry("traps", this::traps), Map.entry("punishers", this::punishers), Map.entry("reset and relog", this::resetAndRelog), Map.entry("multiplayer", this::multiplayer),
-                Map.entry("save and load", this::saveLoad), Map.entry("phases, death, loot", this::phasesAndDeath), Map.entry("blade", this::blade), Map.entry("nightmare", this::nightmare), Map.entry("deicide", this::deicide), Map.entry("full fight", this::fullFight), Map.entry("nightmare fight", this::nightmareFight))) {
+                Map.entry("save and load", this::saveLoad), Map.entry("phases, death, loot", this::phasesAndDeath), Map.entry("blade", this::blade), Map.entry("nightmare", this::nightmare), Map.entry("deicide", this::deicide), Map.entry("awakening", this::awakening), Map.entry("full fight", this::fullFight), Map.entry("nightmare fight", this::nightmareFight))) {
             log("== " + t.getKey());
             try {
                 t.getValue().run();
@@ -602,6 +602,77 @@ public final class SelfTest {
         a.p.invulnerableTime = 0;
         a.p.hurtServer(level, level.damageSources().playerAttack(v.p), 500);
         check(!a.p.isAlive(), "a player can still kill you");
+    }
+
+    private LivingEntity husk(double x, double z) {
+        var g = EntityType.WARDEN.create(level, EntitySpawnReason.TRIGGERED);
+        g.setNoAi(true);
+        g.setPos(mid.add(x, 0, z));
+        level.addFreshEntity(g);
+        return g;
+    }
+
+    private void awakening() {
+        Bot a = bot("Awakened", 0, 0), v = bot("Witness", 0, 9);
+        ItemStack s = new ItemStack(ModContent.DEICIDE.get());
+        a.p.setItemSlot(EquipmentSlot.MAINHAND, s);
+        ticks(5);
+        check(!com.tensquared.voidreaver.item.Awakening.start(a.p), "needs a full charge");
+        LivingEntity g = husk(2, 0);
+        for (int i = 0; i < 20; i++) { g.setHealth(500); g.invulnerableTime = 0; ticks(14); a.hit(g); }
+        check(com.tensquared.voidreaver.item.Awakening.charge(s) == 20, "20 charged hits fill it (" + com.tensquared.voidreaver.item.Awakening.charge(s) + ")");
+        g.discard();
+        a.place(mid); a.p.setYRot(0); a.p.yHeadRot = 0; a.p.setXRot(8);
+        check(com.tensquared.voidreaver.item.Awakening.start(a.p), "it starts");
+        ticks(1);
+        check(a.p.mayFly() && com.tensquared.voidreaver.item.Awakening.aura(a.p) != null, "flight and wings");
+        a.place(mid);
+        v.heal();
+        LivingEntity one = husk(0, 4), two = husk(0.5, 6);
+        float x = one.getHealth(), y = two.getHealth();
+        a.p.swing(InteractionHand.MAIN_HAND);
+        ticks(12);
+        check(Math.abs(x - one.getHealth() - 24) < 0.1 && Math.abs(y - two.getHealth() - 24) < 0.1, "one golden slash cuts everything in line for 24 (" + (x - one.getHealth()) + ", " + (y - two.getHealth()) + ")");
+        float cut = 20 - v.p.getHealth();
+        check(cut > 0 && cut < 4, "the same slash is mild on a netherite player (" + cut / 2 + " hearts)");
+        one.setHealth(500); two.discard();
+        v.place(mid.add(12, 0, 0)); v.heal();
+        a.p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, mid.add(0, 0, 4));
+        one.setPos(mid.add(0, 0, 4.0));
+        x = one.getHealth();
+        s.use(level, a.p, InteractionHand.MAIN_HAND);
+        ticks(15);
+        check(one.getHealth() == x, "Judgement gives a second of warning");
+        ticks(45);
+        check(x - one.getHealth() >= 40, "Judgement hits for 40 per blade (" + (x - one.getHealth()) + ")");
+        a.place(mid); a.p.setYRot(0); a.p.setXRot(0); a.p.yHeadRot = 0;
+        one.setHealth(500);
+        v.place(mid.add(0, 0, 12)); v.heal();
+        a.p.setShiftKeyDown(true);
+        s.use(level, a.p, InteractionHand.MAIN_HAND);
+        ticks(45);
+        check(Math.abs(500 - one.getHealth() - 300) < 0.1, "the Finisher hits for 300 (" + (500 - one.getHealth()) + ")");
+        check(Math.abs(20 - v.p.getHealth() - 8) < 0.1, "and takes 4 hearts from a player (" + (20 - v.p.getHealth()) / 2 + ")");
+        int gone = 0;
+        for (int d = 3; d < 36; d++) if (level.getBlockState(BlockPos.containing(mid.add(0, -1, d))).isAir()) gone++;
+        check(gone > 28, "and splits the ground (" + gone + " of 33 blocks)");
+        a.p.setShiftKeyDown(false);
+        check(!com.tensquared.voidreaver.item.Awakening.awakened(a.p) && !a.p.mayFly() && a.p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "then the form ends: no flight, weak and slow");
+        s.set(ModContent.WRATH.get(), 20);
+        check(!com.tensquared.voidreaver.item.Awakening.start(a.p), "10 minutes of cooldown");
+        a.p.setData(ModContent.AWAKEN_READY, 0L);
+        check(com.tensquared.voidreaver.item.Awakening.start(a.p), "ready again after the cooldown");
+        ticks(236);
+        check(com.tensquared.voidreaver.item.Awakening.awakened(a.p), "it lasts 12 seconds");
+        ticks(8);
+        check(!com.tensquared.voidreaver.item.Awakening.awakened(a.p), "and not longer");
+        a.p.setData(ModContent.AWAKEN_READY, 0L);
+        s.set(ModContent.WRATH.get(), 20);
+        com.tensquared.voidreaver.item.Awakening.start(a.p);
+        a.p.kill(level);
+        ticks(3);
+        check(!com.tensquared.voidreaver.item.Awakening.awakened(a.p) && level.getEntitiesOfClass(DivineEntity.Aura.class, AABB.ofSize(mid, 100, 100, 100)).isEmpty(), "dying ends it");
+        for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(mid.add(-6, -4, -6)), BlockPos.containing(mid.add(6, -1, 50)))) if (level.getBlockState(q).isAir()) level.setBlockAndUpdate(q, (q.getY() == -61 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState());
     }
 
     private boolean won, hard;

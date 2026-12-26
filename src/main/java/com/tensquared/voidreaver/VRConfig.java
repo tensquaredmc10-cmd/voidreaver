@@ -8,7 +8,7 @@ public final class VRConfig {
 
     public static final ModConfigSpec COMMON_SPEC, CLIENT_SPEC;
     public static final ModConfigSpec.DoubleValue HEALTH, HEALTH_PER_PLAYER, DAMAGE, SPEED, DAMAGE_CAP, ARENA_SIZE;
-    public static final ModConfigSpec.BooleanValue BLOCK_BREAKING, ALWAYS_NIGHTMARE, DEICIDE_PVP;
+    public static final ModConfigSpec.BooleanValue BLOCK_BREAKING, ALWAYS_NIGHTMARE, DEICIDE_PVP, AWAKENING_BREAKS;
     public static final ModConfigSpec.BooleanValue SCREEN_SHAKE;
     public static final ModConfigSpec.DoubleValue SHAKE_STRENGTH, MUSIC_VOLUME;
 
@@ -22,7 +22,8 @@ public final class VRConfig {
         ARENA_SIZE = b.comment("Width of the arena in blocks").defineInRange("arenaSize", 60.0, 24.0, 128.0);
         BLOCK_BREAKING = b.comment("May the boss break blocks that trap it or that players pillar up on? Broken blocks drop as items.").define("blockBreaking", true);
         ALWAYS_NIGHTMARE = b.comment("Every summon is Nightmare. When false, sneak while using the Death Warrant to choose Nightmare.").define("alwaysNightmare", false);
-        DEICIDE_PVP = b.comment("May Deicide's Final Verdict be used on players?").define("deicideVerdictOnPlayers", true);
+        DEICIDE_PVP = b.comment("May Deicide's Final Verdict and Awakening hurt players?").define("deicideVerdictOnPlayers", true);
+        AWAKENING_BREAKS = b.comment("Does the Awakening Finisher split the ground? Never touches containers, obsidian-hard blocks or protected land. No drops.").define("awakeningBreaksGround", true);
         COMMON_SPEC = b.build();
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();

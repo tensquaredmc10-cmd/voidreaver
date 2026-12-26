@@ -107,6 +107,26 @@ public final class DeicideEvents {
         }
     }
 
+    /** Who the Awakening may hurt: never yourself, your pets, your team, armor stands, or players it is not allowed to. */
+    public static boolean canSmite(ServerPlayer p, LivingEntity t) {
+        if (t == p || !t.isAlive() || t.isSpectator() || t instanceof net.minecraft.world.entity.decoration.ArmorStand || t.isAlliedTo(p)) return false;
+        if (t instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p)) return false;
+        return !(t instanceof Player o) || com.tensquared.voidreaver.VRConfig.DEICIDE_PVP.get() && !o.isCreative() && p.canHarmPlayer(o);
+    }
+
+    /** Awakening damage. Players get their own, much smaller number; {@code pierce} makes it ignore their armor. */
+    public static void smite(ServerLevel level, ServerPlayer p, LivingEntity t, float mob, float player, boolean pierce) {
+        boolean human = t instanceof Player;
+        if (!human) t.invulnerableTime = 0;
+        judging = true;
+        try {
+            t.hurtServer(level, human && pierce ? new net.minecraft.world.damagesource.DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(ModContent.VERDICT), p)
+                    : level.damageSources().playerAttack(p), human ? player : mob);
+        } finally {
+            judging = false;
+        }
+    }
+
     private static void cancel(ServerPlayer p) {
         if (VERDICTS.remove(p.getUUID()) != null) p.displayClientMessage(Component.translatable("message.voidreaver.verdict_broken").withStyle(ChatFormatting.GRAY), true);
     }
@@ -129,7 +149,10 @@ public final class DeicideEvents {
     public static void landed(LivingDamageEvent.Post e) {
         if (e.getNewDamage() <= 0) return;
         if (!judging && e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && wields(p) && CHARGED.remove(p.getUUID()))
+{
             DeicideItem.addSouls(p.getMainHandItem(), 1);
+            Awakening.addCharge(p, p.getMainHandItem());
+        }
         if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof LivingEntity a && a != p) {
             if (wields(p)) DeicideItem.addSouls(p.getMainHandItem(), -1);
             cancel(p);                                                                              // hitting the wielder breaks the mark

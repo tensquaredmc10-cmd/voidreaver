@@ -157,6 +157,19 @@ def music():
     track("phase_1", 92, 16, d, 1); track("phase_2", 112, 20, e, 2); track("phase_3", 138, 24, d, 3); track("phase_4", 156, 28, e, 4)
 
 
+def divine():
+    def chord(d, fs, a): x = t(d); return sum(2 * ((f * q * x + rng.random()) % 1) - 1 for f in fs for q in (.995, 1, 1.005)) / (3 * len(fs)) * np.minimum(1, x / a)
+    ch = lambda d, fs, a: bp(chord(d, fs, a), 420, 1500) * 1.6 + lp(chord(d, fs, a), 380) * .7
+    D = [146.8, 220, 293.7, 440, 587.3]
+    return {
+        "awaken": verb(mix(3.6, (0, boom(1.4, 90, 26), 1), (0, ch(3.2, D, .25) * np.exp(-.7 * t(3.2)), 1.3), (0, metal(2.6, 587.3, 1.4), .5), (.1, metal(2.4, 880, 1.6), .35), (0, whoosh(.9, 300, 4000, .3), .5)), 2.4, .4, 6000),
+        "slash": mix(.5, (0, whoosh(.4, 900, 6500, .3), .9), (0, metal(.45, 1174, 9), .4), (0, sweep(900, 260, .3) * ad(.3, .004, 10), .3)),
+        "fall": verb(mix(1.6, (0, sweep(1500, 260, 1.1) * swell(1.1, .6) * .6, .7), (0, ch(1.4, [146.8, 174.6, 220], .1) * ad(1.4, .1, 1.5), .9), (0, scrape(1.0, 1200, 5000), .4)), 1.4, .3),
+        "impact": mix(.8, (0, boom(.7, 130, 34), 1), (0, metal(.7, 392, 6), .5), (0, hp(ns(.2), 2500) * ad(.2, .001, 25), .4)),
+        "finisher": verb(mix(2.6, (0, sweep(60, 800, 1.0) * swell(1., 2.2), .7), (0, ch(1.0, D, .5) * swell(1.0, 1.2), 1.0), (.98, boom(1.4, 150, 22), 1.2), (.98, metal(1.4, 293.7, 2.5), .7), (.98, bp(ns(1.), 200, 3500) * ad(1., .002, 5), .7)), 2, .3, 5000),
+    }
+
+
 def main():
     J = {}
     def ev(name, files, dist=None, stream=False):
@@ -168,6 +181,7 @@ def main():
         for i, x in enumerate(xs): f = f"boss/{n}" + (f"_{i + 1}" if len(xs) > 1 else ""); write(f, x); fs.append(f)
         ev(f"boss.{n}", fs, 24 if n in ("step", "breath") else 64)
     music()
+    for n, x in divine().items(): write(f"divine/{n}", x); ev(f"divine.{n}", [f"divine/{n}"], 64)
     for i in range(1, 5): ev(f"music.phase_{i}", [f"music/phase_{i}"], None, True)
     with open(f"{BASE}/sounds.json", "w") as f: json.dump(J, f, indent=1)
     print(len(J), "sound events")

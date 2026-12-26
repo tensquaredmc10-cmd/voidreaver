@@ -181,6 +181,60 @@ def small():
     save(to8(B), "gui/boss_bar.png")
 
 
+def divine():
+    """The Awakening: wings of blades with a halo, a flying crescent, a falling execution blade, gold marker and embers."""
+    def goldpaint(soft):
+        def paint(mat, P, N, u, v, w, h, c):
+            n = len(P); G = np.zeros((n, 4)); A = np.ones((n, 4)); ed = np.minimum(np.minimum(u, w - u), np.minimum(v, h - v)); ns = noise(P, 2.2, 4)
+            if mat == "feather":
+                A[:, :3] = GOLD * (.55 + .5 * ns)[:, None] + (ed < .55)[:, None] * (HOT * .55); A[:, 3] = soft
+            elif mat == "plume":
+                q = 1 - v / h; X = (u / w * 2 - 1)                                                            # q: 0 at the root, 1 at the tip
+                half = np.where(q < .2, .28 + q * 2.6, np.where(q < .62, .80, .80 * np.clip((1 - q) / .38, 0, 1) ** .62)); bar = np.abs(np.sin((q * 26 - np.abs(X) * 3.2))) < .16
+                e = half - np.abs(X); A[:, :3] = (GOLD * .50)[None] * (.75 + .5 * ns)[:, None] + (HOT * .75)[None] * (q ** 1.6 * .6)[:, None]
+                A[bar & (np.abs(X) > .12), :3] *= .55; A[np.abs(X) < .07, :3] = HOT; A[e < .13, :3] = HOT; A[:, 3] = (e > 0) * (.80 + .15 * q)
+            elif mat == "steel":
+                A[:, :3] = np.array([.16, .13, .10]) + (.22 * ns)[:, None] * np.array([1, .85, .6]); on = (cells(P, 5, 7) < .4) | (ed < .5); A[on, :3] = GOLD * .6 + HOT * .4
+            elif mat == "ring":
+                X, Y = u / w * 2 - 1, v / h * 2 - 1; r = np.hypot(X, Y); a = np.arctan2(Y, X)
+                al = np.maximum.reduce([np.clip(1 - np.abs(r - .72) / .05, 0, 1), np.clip(1 - np.abs(r - .58) / .02, 0, 1), ((r > .76) & (r < 1 - .16 * np.abs(np.sin(a * 6)))) * (np.abs(np.sin(a * 6)) < .30) * 1.])
+                A[:, :3] = HOT; A[:, 3] = al
+            elif mat == "crescent":
+                X, Y = u / w * 2 - 1, v / h * 2 - 1; r1 = np.hypot(X, Y - .15); r2 = np.hypot(X * .92, Y - .62)       # v runs from back (-1) to front (+1) or the reverse; see box
+                al = np.clip((1 - r1) * 7, 0, 1) * np.clip((r2 - .92) * 4, 0, 1) * (.65 + .5 * ns); A[:, :3] = GOLD * .4 + HOT * .6 + np.clip(1 - np.abs(r1 - .93) / .06, 0, 1)[:, None] * .3; A[:, 3] = np.clip(al, 0, 1)
+            return np.clip(A, 0, 1), G
+        return paint
+    def done(m, img, bw, bh):
+        a, _ = m.paint(goldpaint(.92)); m.write([(f"{m.name}.png", a)], bw, bh); return m, a
+    m = Model("divine_aura", 512); b, x = m.bone, m.box; b("root", None, (0, 0, 0)); b("halo", "root", (0, 29, 5))
+    x("halo", -9, 20, 5, 9, 38, 5.02, None, north="ring", south="ring"); m.cubes[-1]["d"] = 5
+    W = {"root": {"p": [(0, (0, 0, 0)), (1, (0, .6, 0), "easeinoutsine"), (2, (0, 0, 0), "easeinoutsine")]}, "halo": {"r": [(0, (0, 0, 0)), (2, (0, 0, 0))]}}
+    for side, sg in (("r", -1), ("l", 1)):
+        b(f"wing_{side}", "root", (sg * 2, 20, 3))
+        for i, (ang, L, wd) in enumerate(((14, 27, 7), (30, 32, 7.5), (46, 33, 7.5), (62, 31, 7), (78, 27, 6.5), (94, 22, 6), (110, 17, 5.5), (126, 13, 5))):
+            n = b(f"feather_{side}{i}", f"wing_{side}", (sg * 2, 20, 3 + i * .3)); px, z = sg * 2, 3 + i * .3
+            x(n, px - wd / 2, 21, z, px + wd / 2, 21 + L, z + .02, None, rot=[0, 0, sg * ang], pivot=[px, 20, z], north="plume", south="plume"); m.cubes[-1]["d"] = 4
+            W[n] = {"r": [(0, (0, 0, 0)), (1, (0, 0, sg * (2 + i * 1.6)), "easeinoutsine"), (2, (0, 0, 0), "easeinoutsine")]}
+        W[f"wing_{side}"] = {"r": [(0, (0, sg * -18, 0)), (1, (0, sg * -34, 0), "easeinoutsine"), (2, (0, sg * -18, 0), "easeinoutsine")]}
+    m.pack(); m.anims = {"idle": anim(2, True, **W)}; aura = done(m, None, 6, 5)
+    m = Model("golden_slash", 256); m.bone("root", None, (0, 0, 0)); m.used = 1
+    for i, tilt in enumerate((16, -16)):
+        m.cubes.append(dict(b="root", o=[-16, 0, -14], s=[32, 0, 28], f={"up": "crescent", "down": "crescent"}, r=[0, 0, tilt], v=[0, 0, 0], m="crescent", uv={"up": (0, 0, 256, 224), "down": (0, 224, 256, -224)}))
+    m.anims = {"idle": anim(1, True, root={"r": [(0, (0, 0, 0)), (1, (0, 0, 0))]})}
+    n, k = 256, 224; y, xx = np.mgrid[0:n, 0:n]; u, v = (xx.ravel() + .5) / 8, (y.ravel() + .5) / 8
+    A, _ = goldpaint(1)("crescent", np.stack([u, v, 0 * u], 1), None, 32 - 0 * u + 0 - (32 - u), 28 - v, 32, 28, None); A[y.ravel() >= k] = 0
+    m.write([("golden_slash.png", to8(A.reshape(n, n, 4)))], 12, 6)
+    m = Model("judgement_blade", 256); b, x = m.bone, m.box; b("root", None, (0, 0, 0))
+    x("root", -4, 4, -.8, 4, 42, .8, "steel"); x("root", -4.9, 2, -.4, -4, 42, .4, "feather"); x("root", 4, 2, -.4, 4.9, 42, .4, "feather"); x("root", -2.8, 0, -.6, 2.8, 4, .6, "steel")
+    x("root", -8, 42, -1.6, 8, 45, 1.6, "feather"); x("root", -1.1, 45, -1.1, 1.1, 58, 1.1, "steel"); x("root", -2, 58, -2, 2, 62, 2, "feather", rot=[0, 45, 0], pivot=[0, 60, 0])
+    m.pack(); m.anims = {"idle": anim(1, True, root={"r": [(0, (0, 0, 0)), (1, (0, 0, 0))]})}; done(m, None, 4, 6)
+    for i in range(4):
+        im = np.array(Image.open(f"{ASSETS}/textures/particle/void_ember_{i}.png").convert("RGBA")) / 255.; im[..., :3] = np.array([1, .78, .28]) + (im[..., :1] - .85) * .6; save(to8(im), f"particle/gold_ember_{i}.png")
+    dump("particles/gold_ember.json", {"textures": [f"voidreaver:gold_ember_{i}" for i in range(4)]})
+    im = np.array(Image.open(f"{ASSETS}/textures/entity/marker_mark.png").convert("RGBA")) / 255.; im[..., :3] = GOLD * .7 + HOT * .3; save(to8(im), "entity/marker_gold.png")
+    return aura
+
+
 def icon(m, img, glow):
     import kit
     im = kit.render(m, img, glow, (24, 4, "idle", 0), W=256, H=256, scale=7.0, cy=49)
@@ -189,7 +243,7 @@ def icon(m, img, glow):
 
 def main():
     import anims
-    thrown_blade(); markers(); barrier(); blade_item(); blade_item("deicide", GOLD, HOT, (.86, .62, .20), .55); warrant(); trophy(); small()
+    thrown_blade(); markers(); barrier(); blade_item(); blade_item("deicide", GOLD, HOT, (.86, .62, .20), .55); warrant(); trophy(); small(); divine()
     m = boss.build(); m.pack(); m.anims = anims.all_anims(); tex = []
     for s in range(boss.STAGES):
         a, g = m.paint(boss.painter(s)); tex += [(f"last_executioner_{s}.png", a), (f"last_executioner_{s}_glowmask.png", g)]

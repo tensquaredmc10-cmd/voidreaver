@@ -13,7 +13,7 @@ public class GlowParticle extends SingleQuadParticle {
     private final SpriteSet sprites;
     private final boolean glint;
 
-    GlowParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, SpriteSet sprites, boolean glint, RandomSource random) {
+    GlowParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, SpriteSet sprites, boolean glint, boolean gold, RandomSource random) {
         super(level, x, y, z, sprites.first());
         this.sprites = sprites;
         this.glint = glint;
@@ -24,7 +24,7 @@ public class GlowParticle extends SingleQuadParticle {
         this.friction = 0.92f;
         this.lifetime = glint ? 7 : 14 + random.nextInt(14);
         this.quadSize = glint ? 0.75f : 0.07f + random.nextFloat() * 0.07f;
-        if (!glint) setColor(0.75f + random.nextFloat() * 0.25f, 0.35f + random.nextFloat() * 0.25f, 1f);
+        if (!glint && !gold) setColor(0.75f + random.nextFloat() * 0.25f, 0.35f + random.nextFloat() * 0.25f, 1f);
         setSpriteFromAge(sprites);
     }
 
@@ -45,10 +45,10 @@ public class GlowParticle extends SingleQuadParticle {
         return Layer.TRANSLUCENT;
     }
 
-    record Provider(SpriteSet sprites, boolean glint) implements ParticleProvider<SimpleParticleType> {
+    record Provider(SpriteSet sprites, boolean glint, boolean gold) implements ParticleProvider<SimpleParticleType> {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double dx, double dy, double dz, RandomSource random) {
-            return new GlowParticle(level, x, y, z, dx, dy, dz, sprites, glint, random);
+            return new GlowParticle(level, x, y, z, dx, dy, dz, sprites, glint, gold, random);
         }
     }
 }

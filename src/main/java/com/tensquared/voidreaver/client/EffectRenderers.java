@@ -56,14 +56,14 @@ public final class EffectRenderers {
 
     public static class Marker<R extends EntityRenderState & GeoRenderState> extends Glow<MarkerEntity, R> {
         private static final Identifier[] TEXTURES = {VoidReaver.id("textures/entity/marker_warning.png"), VoidReaver.id("textures/entity/marker_zone.png"),
-                VoidReaver.id("textures/entity/marker_mark.png"), VoidReaver.id("textures/entity/marker_wave.png")};
+                VoidReaver.id("textures/entity/marker_mark.png"), VoidReaver.id("textures/entity/marker_wave.png"), VoidReaver.id("textures/entity/marker_gold.png")};
 
         public Marker(EntityRendererProvider.Context context) {
             super(context, new DefaultedEntityGeoModel<>(VoidReaver.id("marker")) {
                 @Override
                 public Identifier getTextureResource(GeoRenderState state) {
                     Integer k = state.getGeckolibData(KIND);
-                    return TEXTURES[k == null ? 0 : k & 3];
+                    return TEXTURES[k == null ? 0 : Math.max(0, Math.min(4, k))];
                 }
             });
         }
@@ -79,6 +79,44 @@ public final class EffectRenderers {
         @Override
         protected AABB getBoundingBoxForCulling(MarkerEntity m) {
             return m.getBoundingBox().inflate(m.radius(1) + 1, 1, m.radius(1) + 1);
+        }
+    }
+
+    /** Golden slash and falling blade. */
+    public static class Divine<T extends DivineEntity, R extends EntityRenderState & GeoRenderState> extends Glow<T, R> {
+        public Divine(EntityRendererProvider.Context context, String model) {
+            super(context, new DefaultedEntityGeoModel<T>(VoidReaver.id(model)));
+        }
+
+        @Override
+        public void addRenderData(T e, Void related, R state, float partialTick) {
+            state.addGeckolibData(SIZE, e.size());
+            state.addGeckolibData(TALL, e.size());
+            light(state);
+        }
+
+        @Override
+        protected AABB getBoundingBoxForCulling(T e) {
+            return e.getBoundingBox().inflate(e.size() * 2 + 2);
+        }
+    }
+
+    /** Wings and halo. Hidden from the wearer in first person. */
+    public static class Aura<R extends EntityRenderState & GeoRenderState> extends Divine<DivineEntity.Aura, R> {
+        public Aura(EntityRendererProvider.Context context) {
+            super(context, "divine_aura");
+        }
+
+        @Override
+        public boolean shouldRender(DivineEntity.Aura a, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            return !(a.owner() == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson()) && super.shouldRender(a, frustum, x, y, z);
+        }
+
+        @Override
+        public void addRenderData(DivineEntity.Aura a, Void related, R state, float partialTick) {
+            super.addRenderData(a, related, state, partialTick);
+            if (a.owner() != null) state.addGeckolibData(DataTickets.ENTITY_BODY_YAW, net.minecraft.util.Mth.rotLerp(partialTick, a.owner().yBodyRotO, a.owner().yBodyRot));
         }
     }
 

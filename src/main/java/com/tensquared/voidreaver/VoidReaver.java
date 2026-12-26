@@ -22,6 +22,7 @@ public final class VoidReaver {
         container.registerConfig(ModConfig.Type.CLIENT, VRConfig.CLIENT_SPEC);
         NeoForge.EVENT_BUS.register(FightEvents.class);
         NeoForge.EVENT_BUS.register(com.tensquared.voidreaver.item.DeicideEvents.class);
+        NeoForge.EVENT_BUS.register(com.tensquared.voidreaver.item.Awakening.class);
     }
 
     public static Identifier id(String path) {

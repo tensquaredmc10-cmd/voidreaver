@@ -29,6 +29,7 @@ import java.util.function.Consumer;
  *   <li>Sneak + right click with 5 souls: Final Verdict. Marks who you look at (16 blocks) for 1.5 s, then you appear behind
  *       them and strike. Mobs take 100. Players lose 4 hearts through any armor, 6 below 30% health, and can stop it: hit you,
  *       get 20 blocks away, or face you with a shield. Totems work. 45 s cooldown.</li>
+ *   <li>Awakening: see {@link Awakening}.</li>
  *   <li>Refusal: once every 10 minutes, a killing blow that did not come from a player leaves you at 4 hearts.</li>
  * </ul>
  */
@@ -51,6 +52,10 @@ public class DeicideItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
+        if (Awakening.awakened(player)) {
+            if (player instanceof ServerPlayer p) { if (p.isShiftKeyDown()) Awakening.finisher(p); else Awakening.judgement(p); }
+            return InteractionResult.SUCCESS;
+        }
         if (player.isShiftKeyDown()) {
             if (souls(stack) < MAX_SOULS) return InteractionResult.PASS;
             if (player instanceof ServerPlayer p) {
@@ -74,6 +79,12 @@ public class DeicideItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    @Override
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
+        if (hand == InteractionHand.MAIN_HAND && entity instanceof ServerPlayer p) Awakening.swing(p);
+        return false;
+    }
+
     // the soul meter is shown where durability would be
     @Override public boolean isBarVisible(ItemStack s) { return souls(s) > 0; }
     @Override public int getBarWidth(ItemStack s) { return Math.round(13f * souls(s) / MAX_SOULS); }
@@ -89,6 +100,6 @@ public class DeicideItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(Component.translatable("item.voidreaver.deicide.lore").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         out.accept(Component.translatable("item.voidreaver.deicide.souls", souls(stack), MAX_SOULS).withStyle(ChatFormatting.GOLD));
-        for (String k : new String[]{"mobs", "step", "verdict", "refusal"}) out.accept(Component.translatable("item.voidreaver.deicide." + k).withStyle(ChatFormatting.YELLOW));
+        for (String k : new String[]{"mobs", "step", "verdict", "refusal", "awakening"}) out.accept(Component.translatable("item.voidreaver.deicide." + k).withStyle(ChatFormatting.YELLOW));
     }
 }
