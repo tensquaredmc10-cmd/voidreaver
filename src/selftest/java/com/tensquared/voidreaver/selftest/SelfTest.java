@@ -52,6 +52,8 @@ public final class SelfTest {
     private void run(MinecraftServer s) {
         server = s;
         level = s.overworld();
+        for (String g : new String[]{"spawn_mobs", "spawn_monsters"}) s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "gamerule " + g + " false");
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "kill @e[type=!player]");
         for (var t : List.<Map.Entry<String, Runnable>>of(
                 Map.entry("summon", this::summon), Map.entry("attacks", this::attacks), Map.entry("specials", this::specials), Map.entry("damage rules", this::damageRules),
                 Map.entry("traps", this::traps), Map.entry("punishers", this::punishers), Map.entry("reset and relog", this::resetAndRelog), Map.entry("multiplayer", this::multiplayer),
@@ -199,7 +201,7 @@ public final class SelfTest {
                 for (int k = 0; k < 160 && boss.state() != ExecutionerEntity.State.IDLE; k++) {
                     ticks(1);
                     if (!b.p.isAlive()) { hits++; break; }
-                    if (bossHits > 0) { hits++; bossHits = 0; log("    hit by blow " + (boss.blow() + 1) + " side " + s + String.format(" at %.2f blocks", Math.hypot(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()))); }
+                    if (bossHits > 0) { hits++; bossHits = 0; log("    hit by blow " + (boss.blow() + 1) + " side " + s + String.format(" at %.2f blocks, angle %.0f", Math.hypot(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()), Strike.wrap(Facing.yawTo(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()) - boss.facing()))); }
                     b.p.setHealth(20);
                 }
                 if (!b.p.isAlive()) { bots.remove(b); b.leave(); ticks(2); b = bot("DummyB" + m.ordinal() + s, 0, 4); boss.discard(); ready(b); }
@@ -220,7 +222,7 @@ public final class SelfTest {
                 boss.practice(level, m);
                 for (int t = 0; t < (m == Move.SHADOW_ZONES ? 260 : 110); t++) {
                     ticks(1);
-                    if (bossHits > 0) { hits[k]++; bossHits = 0; }
+                    if (bossHits > 0) { hits[k]++; bossHits = 0; if (k == 1) log("    " + m.animation + " hit on tick " + t); }
                     b.p.setHealth(20);
                 }
             }
