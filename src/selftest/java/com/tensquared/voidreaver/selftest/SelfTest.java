@@ -201,7 +201,7 @@ public final class SelfTest {
                 for (int k = 0; k < 160 && boss.state() != ExecutionerEntity.State.IDLE; k++) {
                     ticks(1);
                     if (!b.p.isAlive()) { hits++; break; }
-                    if (bossHits > 0) { hits++; bossHits = 0; log("    hit by blow " + (boss.blow() + 1) + " side " + s + String.format(" at %.2f blocks, angle %.0f", Math.hypot(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()), Strike.wrap(Facing.yawTo(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()) - boss.facing()))); }
+                    if (bossHits > 0) { hits++; bossHits = 0; log("    hit by blow " + boss.blow() + " side " + s + String.format(" at %.2f blocks, angle %.0f", Math.hypot(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()), Strike.wrap(Facing.yawTo(b.p.getX() - boss.getX(), b.p.getZ() - boss.getZ()) - boss.facing()))); }
                     b.p.setHealth(20);
                 }
                 if (!b.p.isAlive()) { bots.remove(b); b.leave(); ticks(2); b = bot("DummyB" + m.ordinal() + s, 0, 4); boss.discard(); ready(b); }
