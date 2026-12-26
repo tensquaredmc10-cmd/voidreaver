@@ -627,6 +627,7 @@ public final class SelfTest {
         ticks(1);
         check(a.p.mayFly() && com.tensquared.voidreaver.item.Awakening.aura(a.p) != null, "flight and wings");
         a.place(mid);
+        a.p.setXRot(0);
         v.heal();
         LivingEntity one = husk(0, 4), two = husk(0.5, 6);
         float x = one.getHealth(), y = two.getHealth();

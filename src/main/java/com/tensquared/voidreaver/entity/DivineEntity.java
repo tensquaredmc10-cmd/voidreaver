@@ -84,7 +84,7 @@ public abstract class DivineEntity extends EffectEntity {
             Player p = owner();
             if (level().isClientSide()) {
                 if (p != null) for (int i = 0; i < 2; i++)
-                    level().addParticle(ModContent.GOLD_EMBER.get(), p.getRandomX(1.4), p.getY() + random.nextDouble() * 2.2, p.getRandomZ(1.4), 0, 0.04, 0);
+                    level().addParticle(ModContent.GOLD_EMBER.get(), p.getRandomX(1.4), p.getY() + random.nextDouble() * (p.isLocalPlayer() ? 0.4 : 2.2), p.getRandomZ(1.4), 0, 0.04, 0);
                 return;
             }
             if (p == null || !p.isAlive() || tickCount > Awakening.DURATION + 40) discard();

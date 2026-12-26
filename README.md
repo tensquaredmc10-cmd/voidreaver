@@ -10,6 +10,7 @@ Every push is compiled and tested by GitHub Actions: a bot plays all attacks and
 
 ## Use
 - Craft a **Death Warrant**: 7 Echo Shards, 1 Nether Star, 1 Heavy Core (`EEE / ENE / EHE`). Use it on open ground. **Sneak + use** for Nightmare, which also drops **Deicide**.
+- Deicide: right-click Shadow Step, sneak + right-click Final Verdict (5 souls), **R** Awakening (20 charged hits, 10 min cooldown). While awakened: swing = golden slash, right-click = Judgement, sneak + right-click = Finisher.
 - Commands (operators): `/executioner spawn [nightmare]`, `/executioner phase <1-4>`, `/executioner reset`.
 - Settings: `config/voidreaver-common.toml` (health, damage, speed, damage cap, arena size, block breaking) and `config/voidreaver-client.toml` (screen shake, music volume), or Mods > VoidReaver > Config.
 
