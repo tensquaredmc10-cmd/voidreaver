@@ -1,8 +1,12 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -10,22 +14,38 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Fairness check of every attack
         run: tools/sim/run.sh
-      - name: Newest GeckoLib for 1.21.11
-        run: |
-          G=$(curl -fs https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/software/bernie/geckolib/geckolib-neoforge-1.21.11/maven-metadata.xml | grep -o '<version>5\.4[0-9.]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1 || true)
-          [ -n "$G" ] && sed -i "s/^geckolib_version=.*/geckolib_version=$G/" gradle.properties; grep geckolib gradle.properties
       - name: Build
-        run: chmod +x gradlew && ./gradlew build --stacktrace
-      - name: Dedicated server smoke test
+        run: chmod +x gradlew && ./gradlew build selftestClasses --stacktrace
+      - name: Bots fight the boss on a dedicated server
         run: |
-          mkdir -p run && echo eula=true > run/eula.txt
-          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=5\n' > run/server.properties
-          mkfifo in; (sleep 600 > in &)
-          timeout 540 ./gradlew runServer --console=plain < in > server.log 2>&1 &
-          for i in $(seq 1 240); do grep -q 'Done (' server.log && break; sleep 2; done
-          for c in 'forceload add -48 -48 48 48' 'executioner spawn' 'executioner phase 2' 'executioner phase 3' 'executioner phase 4' 'executioner reset' 'data get entity @e[type=voidreaver:last_executioner,limit=1] Health' stop; do echo "$c" > in; sleep 6; done
-          sleep 15; tail -60 server.log
-          grep -q 'Summoned The Last Executioner' server.log && ! grep -qE 'Encountered an unexpected exception|Exception ticking' server.log
-      - uses: actions/upload-artifact@v4
+          mkdir -p run/selftest && echo eula=true > run/selftest/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nview-distance=5\nsimulation-distance=5\npause-when-empty-seconds=-1\nmax-tick-time=-1\nspawn-monsters=false\ndifficulty=normal\nspawn-protection=0\n' > run/selftest/server.properties
+          timeout 900 ./gradlew runSelftestServer --console=plain > bots.log 2>&1 || true
+          cat run/selftest/selftest_result.txt || tail -80 bots.log
+      - name: Two real game clients on the dedicated server
         if: always()
-        with: { name: voidreaver, path: "build/libs/*.jar" }
+        env: { LIBGL_ALWAYS_SOFTWARE: "1" }
+        run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q xvfb libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+          for c in clientOne clientTwo; do mkdir -p run/$c; printf 'renderDistance:5\nsimulationDistance:5\nmaxFps:30\ngraphicsMode:0\nonboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\n' > run/$c/options.txt; done
+          rm -rf run/selftest/world
+          ./gradlew runSelftestServer -Pst=clients --console=plain > server.log 2>&1 &
+          for i in $(seq 1 120); do grep -q 'Done (' server.log && break; sleep 2; done
+          (xvfb-run -a -s "-screen 0 1280x720x24" timeout 1000 ./gradlew runSelftestClientOne --console=plain > one.log 2>&1 || true) &
+          sleep 15
+          (for k in 1 2; do xvfb-run -a -s "-screen 0 1280x720x24" timeout 700 ./gradlew runSelftestClientTwo --console=plain > two$k.log 2>&1 || true; done) &
+          for i in $(seq 1 480); do [ -f run/selftest/clients_result.txt ] && break; sleep 2; done
+          sleep 8; grep selftest server.log | tail -20; grep -hE 'fps|ERROR|Exception' one.log two1.log two2.log | sort | uniq -c | sort -rn | head -30
+          ls run/clientOne/screenshots | wc -l
+      - name: Publish results
+        if: always()
+        run: |
+          mkdir -p /tmp/res/one /tmp/res/two; cp build/libs/*.jar /tmp/res/ || true
+          cp run/selftest/selftest_result.txt run/selftest/clients_result.txt *.log /tmp/res/ || true
+          cp -r run/selftest/crash-reports run/clientOne/crash-reports /tmp/res/ 2>/dev/null || true
+          for f in run/clientOne/screenshots/*.png; do convert "$f" -quality 80 /tmp/res/one/$(basename "$f" .png).jpg || true; done
+          for f in $(ls run/clientTwo/screenshots/*.png | awk 'NR%8==0'); do convert "$f" -quality 80 /tmp/res/two/$(basename "$f" .png).jpg || true; done
+          cd /tmp/res && git init -q -b ci-results && git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "results of ${{ github.sha }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} ci-results
+      - name: Verdict
+        run: grep -q RESULT=OK run/selftest/selftest_result.txt && grep -q done run/selftest/clients_result.txt

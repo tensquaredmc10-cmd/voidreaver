@@ -8,6 +8,17 @@ group = mod_group_id
 base { archivesName = "${mod_id}-neoforge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    selftest {                                       // automated tests: never part of the released jar
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    selftestImplementation.extendsFrom implementation
+    selftestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 repositories {
     exclusiveContent {
         forRepository { maven { name = 'GeckoLib'; url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' } }
@@ -21,15 +32,39 @@ neoForge {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
     }
+    addModdingDependenciesTo(sourceSets.selftest)
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+        voidreaver_selftest { sourceSet(sourceSets.selftest) }
+    }
     runs {
-        client { client() }
+        client {
+            client()
+            loadedMods = [mods.named(mod_id).get()]
+        }
         server {
             server()
             programArgument '--nogui'
+            loadedMods = [mods.named(mod_id).get()]
+        }
+        selftestServer {
+            server()
+            sourceSet = sourceSets.selftest
+            gameDirectory = file('run/selftest')
+            programArgument '--nogui'
+            systemProperty 'voidreaver.selftest', (findProperty('st') ?: 'bots')
+        }
+        ['One', 'Two'].each { n ->
+            "selftestClient${n}" {
+                client()
+                sourceSet = sourceSets.selftest
+                gameDirectory = file("run/client${n}")
+                programArguments.addAll '--username', "Tester${n}", '--quickPlayMultiplayer', 'localhost:25565', '--width', '960', '--height', '540'
+                systemProperty 'voidreaver.selftest', "client${n}"
+            }
         }
         configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
-    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 
 dependencies {

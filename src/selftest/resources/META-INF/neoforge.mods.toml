@@ -1,0 +1,10 @@
+license="All Rights Reserved"
+[[mods]]
+modId="voidreaver_selftest"
+version="1.0.0"
+displayName="VoidReaver self-test"
+[[dependencies.voidreaver_selftest]]
+modId="voidreaver"
+type="required"
+ordering="AFTER"
+side="BOTH"

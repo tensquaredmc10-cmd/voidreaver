@@ -366,6 +366,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         glide(go);
         if (tickCount % (entityData.get(GAIT) == 2 ? 6 : 11) == 0) say(level, ModContent.STEP.get(), 0.9f, 0.9f + random.nextFloat() * 0.2f);
         if (uppercutReady(level)) { startMove(level, Move.RISING_UPPERCUT); return; }
+        if (gap > 100_000) return;
         Move answer = punish(target, dist);
         if (answer != null) { startMove(level, answer); return; }
         if (--gap > 0) return;
@@ -793,6 +794,28 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         setHealth(Math.max(1, (float) (getMaxHealth() * PHASE_ENDS[p - 2])));
         startPhase(level, p);
     }
+
+    // ---- used by the automated tests (src/selftest)
+    public void practice(ServerLevel level, Move m) {
+        waves.clear();
+        zones.clear();
+        chainLeft = 0;
+        cooldowns.clear();
+        surfacing = m != Move.VANISH_STRIKE;
+        idle(0);
+        startMove(level, m);
+        surfacing = false;
+    }
+    /** Stops it from choosing attacks on its own. */
+    public void calm() { chainLeft = 0; idle(1_000_000); }
+    /** Lets it think again after {@link #calm()}. */
+    public void think() { idle(30); }
+    public int blow() { return strike; }
+    public int ticksLeft() { return Math.max(0, Mth.ceil(strikeEnd - clock)); }
+    public Vec3 blowSpot() { return spot; }
+    public double facing() { return yaw; }
+    public double realHealth() { return getHealth() * healthScale(); }
+    public double realMaxHealth() { return getMaxHealth() * healthScale(); }
 
     // ================================================================== taking damage
 
