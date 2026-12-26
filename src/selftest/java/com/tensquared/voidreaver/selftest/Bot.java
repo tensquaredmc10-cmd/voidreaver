@@ -131,8 +131,8 @@ final class Bot {
             if (k.kind() == MarkerEntity.WAVE) {
                 double gap = r - k.radius(0);
                 if (gap > 0 && gap < 1.9) jump();
-            } else if ((k.kind() == MarkerEntity.ZONE || k.kind() == MarkerEntity.WARNING && m != Move.LOW_REAP) && r < k.radius(0) + 0.7)
-                push = push.add((r < 0.05 ? sideways : new Vec3(q.x / r, 0, q.z / r)).scale(k.radius(0) + 0.8 - r));
+            } else if ((k.kind() == MarkerEntity.ZONE || k.kind() == MarkerEntity.WARNING && m != Move.LOW_REAP) && r < k.radius(0) + 0.4)
+                push = push.add((r < 0.05 ? sideways : new Vec3(q.x / r, 0, q.z / r)).scale(k.radius(0) + 0.5 - r));
         }
         if (push.lengthSqr() > 1e-4) return push.normalize().scale(0.28);
         for (ReturningBladeEntity k : level.getEntitiesOfClass(ReturningBladeEntity.class, p.getBoundingBox().inflate(9))) {

@@ -717,7 +717,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
         for (int tries = 0; at.size() < want && tries < 60; tries++) {
             double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * (fight.radius - 5);
             Vec3 p = fight.center.add(Math.cos(a) * r, 0, Math.sin(a) * r);
-            if (at.stream().allMatch(q -> q.distanceTo(p) > 10.8)) at.add(p);
+            if (at.stream().allMatch(q -> q.distanceTo(p) > 11.8)) at.add(p);
         }
         for (Vec3 p : at) {
             Vec3 g = ground(level, p);
@@ -739,7 +739,7 @@ public class ExecutionerEntity extends Monster implements GeoEntity {
             double r = z.radius + z.growth * (t - 30);                                              // the safe ground shrinks while it burns
             if (t % 3 == 0) level.sendParticles(ParticleTypes.SMOKE, z.center.x, z.center.y + 0.2, z.center.z, 2, r * 0.5, 0.1, r * 0.5, 0.01);
             if (t % 10 == 0) for (ServerPlayer p : fight.active(level))
-                if (Math.hypot(p.getX() - z.center.x, p.getZ() - z.center.z) < r - 0.1 && Math.abs(p.getY() - z.center.y) < 2.5)
+                if (Math.hypot(p.getX() - z.center.x, p.getZ() - z.center.z) < r - 0.3 && Math.abs(p.getY() - z.center.y) < 2.5)
                     strikePlayer(level, p, ModContent.SHADOW, 0.75, 0, this);
         }
     }

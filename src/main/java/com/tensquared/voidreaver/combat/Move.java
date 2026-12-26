@@ -12,9 +12,9 @@ public enum Move {
     //            animation        phase group             weight range     cooldown  recover (punish window), blows...
     // ---- Phase 1: Duel
     THREE_CUT("three_cut", 1, Group.NORMAL, 10, 0, 6.0, 40, 20,
-            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 23, 3, 6, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
+            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 18, 3, 6, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
     HEADSMAN_CHAIN("headsman_chain", 1, Group.NORMAL, 8, 0, 6.0, 110, 26,
-            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 23, 3, 6, 0.8), arc(10, 4.4, 23, 3, 6, 0.8),
+            arc(12, 4.4, 26, 3, 5, 1.0), arc(10, 4.4, 18, 3, 6, 0.8), arc(10, 4.4, 18, 3, 6, 0.8),
             line(16, 5.0, 0.8, 3, 6, 0.8), arc(14, 4.0, 100, 3, 3, 0.0).with(HEAVY)),
     FALSE_SWING("false_swing", 1, Group.NORMAL, 7, 0, 5.5, 90, 18,
             feint(10), arc(12, 4.0, 80, 3, 3, 0.0).with(HEAVY)),
